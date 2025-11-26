@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Systematic Flow AI | AI-Powered Business Automation That Works 24/7</title>
-    <meta name="description" content="Stop wasting time and missing revenue. Full-service AI automation solutions that answer calls 24/7, book appointments, and recover $150K+ in lost revenue.">
+    <title>Systematic Flow AI | Stop Losing $150K+ in Revenue - AI Automation That Works 24/7</title>
+    <meta name="description" content="Transform your business with AI automation. Answer every call, eliminate no-shows, and recover $150K+ annually. 7-day setup. Results guaranteed.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,7 +39,7 @@
             overflow-x: hidden;
         }
 
-        /* Matrix Canvas */
+        /* Background Effects */
         #matrix-canvas {
             position: fixed;
             top: 0;
@@ -47,11 +47,10 @@
             width: 100%;
             height: 100%;
             z-index: 0;
-            opacity: 0.12;
+            opacity: 0.08;
             pointer-events: none;
         }
 
-        /* Geometric Grid */
         .geometric-bg {
             position: fixed;
             top: 0;
@@ -71,7 +70,87 @@
             100% { transform: translate(50px, 50px); }
         }
 
-        /* AI Voice Chat Button */
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.5rem 0;
+            background: rgba(10, 14, 26, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            padding: 1rem 0;
+            background: rgba(10, 14, 26, 0.95);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--gray-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--white);
+        }
+
+        .nav-cta {
+            padding: 0.75rem 2rem;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border-radius: 8px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(236, 72, 153, 0.5);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* AI Chat Button */
         .ai-chat-button {
             position: fixed;
             bottom: 30px;
@@ -121,7 +200,7 @@
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 6rem 2rem;
+            padding: 8rem 2rem 6rem;
             position: relative;
             overflow: hidden;
         }
@@ -133,14 +212,15 @@
             right: -50%;
             width: 200%;
             height: 200%;
-            background: radial-gradient(circle, rgba(37, 99, 235, 0.15) 0%, transparent 50%),
-                        radial-gradient(circle at 80% 20%, rgba(236, 72, 153, 0.15) 0%, transparent 50%);
-            animation: pulse-glow 8s ease-in-out infinite;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.2) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(236, 72, 153, 0.2) 0%, transparent 50%),
+                        radial-gradient(circle at 20% 80%, rgba(6, 182, 212, 0.15) 0%, transparent 50%);
+            animation: pulse-glow 10s ease-in-out infinite;
         }
 
         @keyframes pulse-glow {
-            0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.5; }
-            50% { transform: scale(1.1) rotate(5deg); opacity: 0.8; }
+            0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.6; }
+            50% { transform: scale(1.1) rotate(5deg); opacity: 1; }
         }
 
         .hero-content {
@@ -154,12 +234,12 @@
             display: inline-block;
             padding: 0.75rem 2rem;
             background: rgba(6, 182, 212, 0.15);
-            border: 1px solid rgba(6, 182, 212, 0.3);
+            border: 1px solid rgba(6, 182, 212, 0.4);
             border-radius: 50px;
             font-size: 0.95rem;
             font-weight: 600;
             letter-spacing: 2px;
-            margin-bottom: 3rem;
+            margin-bottom: 2.5rem;
             color: var(--primary-cyan);
             text-transform: uppercase;
             box-shadow: 0 0 30px rgba(6, 182, 212, 0.3);
@@ -172,7 +252,7 @@
         }
 
         .hero h1 {
-            font-size: clamp(3rem, 10vw, 6.5rem);
+            font-size: clamp(3rem, 10vw, 7rem);
             font-weight: 900;
             line-height: 1.1;
             margin-bottom: 2rem;
@@ -180,12 +260,12 @@
         }
 
         .gradient-text {
-            background: linear-gradient(135deg, #667eea 0%, #06b6d4 50%, #667eea 100%);
+            background: linear-gradient(135deg, #667eea 0%, #06b6d4 50%, #f093fb 100%);
             background-size: 200% auto;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            animation: gradientShift 4s ease infinite;
+            animation: gradientShift 5s ease infinite;
         }
 
         @keyframes gradientShift {
@@ -195,10 +275,10 @@
         }
 
         .hero-subtitle {
-            font-size: clamp(1.2rem, 3vw, 1.6rem);
+            font-size: clamp(1.2rem, 3vw, 1.7rem);
             color: var(--gray-light);
             max-width: 900px;
-            margin: 0 auto 3rem;
+            margin: 0 auto 3.5rem;
             font-weight: 400;
             line-height: 1.8;
             animation: fadeInUp 1s ease-out 0.3s both;
@@ -220,10 +300,10 @@
 
         .stat-box {
             text-align: center;
-            padding: 2rem 2rem;
+            padding: 2rem 2.5rem;
             background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
             min-width: 200px;
             transition: all 0.3s ease;
             backdrop-filter: blur(10px);
@@ -236,19 +316,20 @@
         }
 
         .stat-number {
-            font-size: 3.2rem;
+            font-size: 3.5rem;
             font-weight: 900;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
             margin-bottom: 0.5rem;
+            line-height: 1;
         }
 
         .stat-label {
-            font-size: 1rem;
+            font-size: 1.05rem;
             color: var(--gray);
-            font-weight: 500;
+            font-weight: 600;
         }
 
         .cta-buttons {
@@ -261,15 +342,15 @@
 
         .btn-primary {
             display: inline-block;
-            padding: 1.4rem 3.5rem;
+            padding: 1.5rem 4rem;
             background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
             color: var(--white);
             text-decoration: none;
             border-radius: 12px;
             font-weight: 700;
-            font-size: 1.2rem;
+            font-size: 1.25rem;
             transition: all 0.3s ease;
-            box-shadow: 0 10px 40px rgba(236, 72, 153, 0.5);
+            box-shadow: 0 15px 50px rgba(236, 72, 153, 0.5);
             position: relative;
             overflow: hidden;
         }
@@ -291,20 +372,20 @@
 
         .btn-primary:hover {
             transform: translateY(-3px);
-            box-shadow: 0 15px 50px rgba(236, 72, 153, 0.7);
+            box-shadow: 0 20px 60px rgba(236, 72, 153, 0.7);
         }
 
         .btn-secondary {
             display: inline-block;
-            padding: 1.4rem 3.5rem;
+            padding: 1.5rem 4rem;
             background: rgba(6, 182, 212, 0.1);
             color: var(--primary-cyan);
             text-decoration: none;
             border-radius: 12px;
             font-weight: 700;
-            font-size: 1.2rem;
+            font-size: 1.25rem;
             transition: all 0.3s ease;
-            border: 1px solid rgba(6, 182, 212, 0.3);
+            border: 2px solid rgba(6, 182, 212, 0.3);
             backdrop-filter: blur(10px);
         }
 
@@ -312,7 +393,31 @@
             background: rgba(6, 182, 212, 0.2);
             border-color: rgba(6, 182, 212, 0.6);
             transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.4);
+            box-shadow: 0 15px 40px rgba(6, 182, 212, 0.4);
+        }
+
+        /* Trusted By Section */
+        .trusted-by {
+            padding: 4rem 0;
+            text-align: center;
+            opacity: 0.6;
+        }
+
+        .trusted-by p {
+            font-size: 0.9rem;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 2rem;
+        }
+
+        .trusted-logos {
+            display: flex;
+            gap: 4rem;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            font-size: 2rem;
         }
 
         /* Section Styling */
@@ -341,7 +446,7 @@
         }
 
         .section-title {
-            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-size: clamp(2.5rem, 6vw, 5rem);
             font-weight: 900;
             margin-bottom: 1.5rem;
             line-height: 1.2;
@@ -349,9 +454,9 @@
         }
 
         .section-subtitle {
-            font-size: 1.3rem;
+            font-size: 1.4rem;
             color: var(--gray);
-            max-width: 800px;
+            max-width: 900px;
             margin: 0 auto;
             line-height: 1.8;
         }
@@ -359,63 +464,188 @@
         /* Problem Section */
         .problem-section {
             background: rgba(220, 38, 38, 0.05);
-            border-top: 1px solid rgba(220, 38, 38, 0.2);
-            border-bottom: 1px solid rgba(220, 38, 38, 0.2);
+            border-top: 2px solid rgba(220, 38, 38, 0.2);
+            border-bottom: 2px solid rgba(220, 38, 38, 0.2);
         }
 
         .problem-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2.5rem;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 3rem;
             margin-top: 4rem;
         }
 
         .problem-card {
             background: rgba(255, 255, 255, 0.02);
-            border: 1px solid rgba(220, 38, 38, 0.3);
-            border-radius: 20px;
-            padding: 3rem;
+            border: 2px solid rgba(220, 38, 38, 0.3);
+            border-radius: 24px;
+            padding: 3.5rem;
             text-align: center;
-            transition: all 0.3s ease;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .problem-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.1) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .problem-card:hover::before {
+            opacity: 1;
         }
 
         .problem-card:hover {
-            transform: translateY(-8px);
+            transform: translateY(-10px);
             border-color: rgba(220, 38, 38, 0.6);
-            box-shadow: 0 20px 60px rgba(220, 38, 38, 0.3);
+            box-shadow: 0 25px 70px rgba(220, 38, 38, 0.3);
         }
 
         .problem-icon {
-            font-size: 4rem;
-            margin-bottom: 1.5rem;
+            font-size: 4.5rem;
+            margin-bottom: 2rem;
         }
 
         .problem-title {
-            font-size: 1.8rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
             color: #fca5a5;
         }
 
         .problem-description {
             color: var(--gray-light);
-            font-size: 1.1rem;
-            line-height: 1.7;
+            font-size: 1.15rem;
+            line-height: 1.8;
+        }
+
+        .problem-stat {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(220, 38, 38, 0.2);
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #ef4444;
+        }
+
+        /* Solution Preview */
+        .solution-preview {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.05) 0%, rgba(6, 182, 212, 0.05) 100%);
+            border-top: 2px solid rgba(16, 185, 129, 0.2);
+            border-bottom: 2px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .solution-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+            margin-top: 4rem;
+        }
+
+        .solution-content h3 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            line-height: 1.3;
+        }
+
+        .solution-content p {
+            font-size: 1.2rem;
+            color: var(--gray-light);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .solution-features {
+            list-style: none;
+            margin: 2rem 0;
+        }
+
+        .solution-features li {
+            padding: 1rem 0;
+            font-size: 1.15rem;
+            color: var(--gray-light);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .solution-features li::before {
+            content: "✓";
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            border-radius: 50%;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .solution-visual {
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid rgba(16, 185, 129, 0.2);
+            border-radius: 24px;
+            padding: 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .solution-visual::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.1) 0%, transparent 50%);
+            animation: pulse-glow 8s ease-in-out infinite;
+        }
+
+        .solution-visual-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .solution-visual h4 {
+            font-size: 6rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .solution-visual p {
+            font-size: 1.3rem;
+            color: var(--gray-light);
         }
 
         /* Services Grid */
         .services-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 2.5rem;
-            margin-top: 4rem;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 3rem;
+            margin-top: 5rem;
         }
 
         .service-card {
             background: rgba(255, 255, 255, 0.02);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 24px;
-            padding: 3rem;
+            border: 2px solid rgba(255, 255, 255, 0.08);
+            border-radius: 28px;
+            padding: 3.5rem;
             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
             cursor: pointer;
             position: relative;
@@ -440,59 +670,74 @@
         }
 
         .service-card:hover {
-            transform: translateY(-12px) scale(1.02);
+            transform: translateY(-15px) scale(1.02);
             border-color: rgba(102, 126, 234, 0.5);
-            box-shadow: 0 25px 70px rgba(102, 126, 234, 0.3);
+            box-shadow: 0 30px 80px rgba(102, 126, 234, 0.3);
         }
 
         .service-icon {
-            width: 80px;
-            height: 80px;
-            border-radius: 20px;
+            width: 90px;
+            height: 90px;
+            border-radius: 22px;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 2.5rem;
+            font-size: 3rem;
             margin-bottom: 2rem;
-            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+            box-shadow: 0 20px 50px rgba(102, 126, 234, 0.4);
+            position: relative;
+            z-index: 1;
         }
 
         .service-title {
-            font-size: 1.8rem;
-            font-weight: 700;
-            margin-bottom: 1.2rem;
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
         }
 
         .service-description {
             color: var(--gray-light);
-            font-size: 1.1rem;
-            line-height: 1.8;
+            font-size: 1.15rem;
+            line-height: 1.9;
             margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
         }
 
         .service-features {
             list-style: none;
             padding: 0;
+            position: relative;
+            z-index: 1;
         }
 
         .service-features li {
-            padding: 0.75rem 0;
+            padding: 0.9rem 0;
             color: var(--gray);
             border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-            font-size: 1rem;
+            font-size: 1.05rem;
+            transition: all 0.3s ease;
         }
 
-        .service-features li:before {
+        .service-features li:hover {
+            color: var(--gray-light);
+            padding-left: 0.5rem;
+        }
+
+        .service-features li::before {
             content: "✓ ";
             color: var(--primary-green);
             font-weight: bold;
-            margin-right: 0.5rem;
+            margin-right: 0.75rem;
+            font-size: 1.2rem;
         }
 
-        /* How It Works */
+        /* How It Works Timeline */
         .process-timeline {
-            max-width: 1000px;
+            max-width: 1100px;
             margin: 5rem auto;
             position: relative;
         }
@@ -503,15 +748,15 @@
             left: 50%;
             top: 0;
             bottom: 0;
-            width: 2px;
-            background: linear-gradient(180deg, rgba(6, 182, 212, 0.5), rgba(236, 72, 153, 0.5));
+            width: 3px;
+            background: linear-gradient(180deg, rgba(6, 182, 212, 0.6), rgba(236, 72, 153, 0.6), rgba(16, 185, 129, 0.6));
             transform: translateX(-50%);
         }
 
         .process-step {
             display: flex;
-            gap: 4rem;
-            margin-bottom: 6rem;
+            gap: 5rem;
+            margin-bottom: 8rem;
             position: relative;
         }
 
@@ -522,29 +767,30 @@
         .process-step-content {
             flex: 1;
             background: rgba(255, 255, 255, 0.03);
-            padding: 3rem;
-            border-radius: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            transition: all 0.3s ease;
+            padding: 3.5rem;
+            border-radius: 24px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s ease;
+            position: relative;
         }
 
         .process-step-content:hover {
             transform: scale(1.05);
             border-color: rgba(6, 182, 212, 0.5);
-            box-shadow: 0 20px 60px rgba(6, 182, 212, 0.3);
+            box-shadow: 0 25px 70px rgba(6, 182, 212, 0.3);
         }
 
         .process-number {
-            width: 100px;
-            height: 100px;
+            width: 120px;
+            height: 120px;
             border-radius: 50%;
             background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 3rem;
+            font-size: 3.5rem;
             font-weight: 900;
-            box-shadow: 0 15px 50px rgba(6, 182, 212, 0.5);
+            box-shadow: 0 20px 60px rgba(6, 182, 212, 0.5);
             position: absolute;
             left: 50%;
             transform: translateX(-50%);
@@ -552,32 +798,134 @@
         }
 
         .step-title {
-            font-size: 2rem;
-            font-weight: 800;
-            margin-bottom: 1rem;
+            font-size: 2.3rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
         .step-description {
             color: var(--gray-light);
+            font-size: 1.2rem;
+            line-height: 1.9;
+            margin-bottom: 2rem;
+        }
+
+        .step-details {
+            list-style: none;
+            padding: 0;
+        }
+
+        .step-details li {
+            padding: 0.75rem 0;
+            color: var(--gray);
+            font-size: 1.05rem;
+        }
+
+        .step-details li::before {
+            content: "→ ";
+            color: var(--primary-cyan);
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        /* Case Studies */
+        .case-studies {
+            background: rgba(139, 92, 246, 0.03);
+        }
+
+        .case-study-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 4rem;
+            margin-top: 5rem;
+        }
+
+        .case-study-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid rgba(139, 92, 246, 0.2);
+            border-radius: 28px;
+            padding: 4rem;
+            transition: all 0.4s ease;
+        }
+
+        .case-study-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(139, 92, 246, 0.5);
+            box-shadow: 0 30px 80px rgba(139, 92, 246, 0.3);
+        }
+
+        .case-study-industry {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(139, 92, 246, 0.2);
+            color: var(--primary-purple);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+
+        .case-study-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+        }
+
+        .case-study-description {
+            color: var(--gray-light);
             font-size: 1.15rem;
             line-height: 1.8;
+            margin-bottom: 2.5rem;
+        }
+
+        .case-study-results {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .case-study-metric {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(139, 92, 246, 0.1);
+            border-radius: 16px;
+        }
+
+        .case-study-metric-value {
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .case-study-metric-label {
+            color: var(--gray);
+            font-size: 0.95rem;
+            font-weight: 600;
         }
 
         /* Results Section */
         .results-showcase {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 3rem;
-            margin-top: 4rem;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3.5rem;
+            margin-top: 5rem;
         }
 
         .result-card {
             background: rgba(255, 255, 255, 0.03);
-            border: 2px solid rgba(16, 185, 129, 0.3);
-            border-radius: 24px;
-            padding: 3.5rem 2.5rem;
+            border: 3px solid rgba(16, 185, 129, 0.3);
+            border-radius: 28px;
+            padding: 4rem 3rem;
             text-align: center;
-            transition: all 0.3s ease;
+            transition: all 0.4s ease;
             position: relative;
             overflow: hidden;
         }
@@ -591,7 +939,7 @@
             height: 100%;
             background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, transparent 100%);
             opacity: 0;
-            transition: opacity 0.3s ease;
+            transition: opacity 0.4s ease;
         }
 
         .result-card:hover::before {
@@ -599,66 +947,215 @@
         }
 
         .result-card:hover {
-            transform: translateY(-10px);
-            border-color: rgba(16, 185, 129, 0.6);
-            box-shadow: 0 25px 70px rgba(16, 185, 129, 0.4);
+            transform: translateY(-12px);
+            border-color: rgba(16, 185, 129, 0.7);
+            box-shadow: 0 30px 80px rgba(16, 185, 129, 0.4);
         }
 
         .result-number {
-            font-size: 4rem;
+            font-size: 4.5rem;
             font-weight: 900;
             background: linear-gradient(135deg, #10b981 0%, #059669 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            margin-bottom: 1rem;
+            margin-bottom: 1.5rem;
             line-height: 1;
+            position: relative;
+            z-index: 1;
         }
 
         .result-label {
             color: var(--gray-light);
-            font-size: 1.15rem;
-            font-weight: 600;
+            font-size: 1.2rem;
+            font-weight: 700;
             line-height: 1.5;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Features Comparison */
+        .features-comparison {
+            background: rgba(37, 99, 235, 0.03);
+        }
+
+        .comparison-table {
+            max-width: 1000px;
+            margin: 5rem auto;
+            background: rgba(255, 255, 255, 0.02);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 28px;
+            overflow: hidden;
+        }
+
+        .comparison-header {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            background: rgba(37, 99, 235, 0.1);
+            padding: 2rem;
+            font-weight: 800;
+            font-size: 1.3rem;
+        }
+
+        .comparison-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            padding: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .comparison-row:hover {
+            background: rgba(37, 99, 235, 0.05);
+        }
+
+        .comparison-row:last-child {
+            border-bottom: none;
+        }
+
+        .comparison-feature {
+            font-size: 1.15rem;
+            color: var(--gray-light);
+        }
+
+        .comparison-check {
+            text-align: center;
+            font-size: 1.8rem;
+        }
+
+        .check-yes {
+            color: var(--primary-green);
+        }
+
+        .check-no {
+            color: var(--gray);
+            opacity: 0.3;
         }
 
         /* Industries */
         .industries-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 2rem;
-            margin-top: 4rem;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2.5rem;
+            margin-top: 5rem;
         }
 
         .industry-card {
             background: rgba(255, 255, 255, 0.02);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 16px;
-            padding: 2rem;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2.5rem;
             text-align: center;
-            font-weight: 600;
-            font-size: 1.1rem;
-            transition: all 0.3s ease;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: all 0.4s ease;
             color: var(--gray-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .industry-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.2) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .industry-card:hover::before {
+            opacity: 1;
         }
 
         .industry-card:hover {
             color: #ffffff;
-            transform: translateY(-8px) scale(1.05);
-            border-color: rgba(139, 92, 246, 0.6);
-            box-shadow: 0 15px 40px rgba(139, 92, 246, 0.4);
-            background: rgba(139, 92, 246, 0.1);
+            transform: translateY(-10px) scale(1.05);
+            border-color: rgba(139, 92, 246, 0.7);
+            box-shadow: 0 20px 50px rgba(139, 92, 246, 0.4);
+        }
+
+        .industry-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            background: rgba(236, 72, 153, 0.03);
+        }
+
+        .faq-container {
+            max-width: 900px;
+            margin: 5rem auto;
+        }
+
+        .faq-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 2px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            border-color: rgba(236, 72, 153, 0.3);
+        }
+
+        .faq-question {
+            padding: 2rem 2.5rem;
+            font-size: 1.4rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            color: var(--primary-pink);
+        }
+
+        .faq-icon {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+            padding: 0 2.5rem;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding: 0 2.5rem 2rem;
+        }
+
+        .faq-answer p {
+            color: var(--gray-light);
+            font-size: 1.15rem;
+            line-height: 1.8;
         }
 
         /* CTA Section */
         .cta-section {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            border-radius: 30px;
-            padding: 6rem 4rem;
+            border-radius: 40px;
+            padding: 7rem 4rem;
             text-align: center;
             position: relative;
             overflow: hidden;
-            margin: 6rem 0;
+            margin: 8rem 0;
         }
 
         .cta-section::before {
@@ -668,9 +1165,9 @@
             left: -50%;
             width: 200%;
             height: 200%;
-            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
-            background-size: 40px 40px;
-            animation: gridScroll 20s linear infinite;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridScroll 25s linear infinite;
         }
 
         .cta-section-content {
@@ -679,59 +1176,61 @@
         }
 
         .cta-section h2 {
-            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-size: clamp(3rem, 7vw, 5.5rem);
             font-weight: 900;
             margin-bottom: 2rem;
             letter-spacing: -0.02em;
         }
 
         .cta-section p {
-            font-size: 1.5rem;
-            margin-bottom: 3rem;
+            font-size: 1.6rem;
+            margin-bottom: 3.5rem;
             opacity: 0.95;
             max-width: 800px;
             margin-left: auto;
             margin-right: auto;
+            line-height: 1.6;
         }
 
         .btn-white {
             background: var(--white);
             color: var(--dark);
-            padding: 1.5rem 4rem;
-            border-radius: 12px;
-            font-weight: 700;
-            font-size: 1.3rem;
+            padding: 1.75rem 4.5rem;
+            border-radius: 14px;
+            font-weight: 800;
+            font-size: 1.4rem;
             text-decoration: none;
             display: inline-block;
             transition: all 0.3s ease;
-            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
         }
 
         .btn-white:hover {
             transform: translateY(-5px) scale(1.05);
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.5);
         }
 
         /* Footer */
         footer {
-            padding: 4rem 0 2rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 5rem 0 2rem;
+            border-top: 2px solid rgba(255, 255, 255, 0.1);
         }
 
         .footer-content {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 3rem;
-            margin-bottom: 3rem;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 4rem;
+            margin-bottom: 4rem;
         }
 
         .footer-section h3 {
-            font-size: 1.3rem;
-            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
             background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
+            font-weight: 900;
         }
 
         .footer-section p,
@@ -739,23 +1238,34 @@
             color: var(--gray);
             text-decoration: none;
             display: block;
-            margin-bottom: 0.75rem;
+            margin-bottom: 1rem;
             transition: color 0.3s ease;
+            font-size: 1.05rem;
         }
 
         .footer-section a:hover {
             color: var(--primary-cyan);
+            padding-left: 0.5rem;
         }
 
         .footer-bottom {
             text-align: center;
-            padding-top: 2rem;
+            padding-top: 3rem;
             border-top: 1px solid rgba(255, 255, 255, 0.05);
             color: var(--gray);
+            font-size: 1rem;
         }
 
         /* Responsive */
         @media (max-width: 1024px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
             .process-timeline::before {
                 display: none;
             }
@@ -771,11 +1281,21 @@
                 transform: none;
                 margin: 0 auto 2rem;
             }
+
+            .solution-split,
+            .comparison-header,
+            .comparison-row {
+                grid-template-columns: 1fr;
+            }
+
+            .case-study-grid {
+                grid-template-columns: 1fr;
+            }
         }
 
         @media (max-width: 768px) {
             .hero {
-                padding: 4rem 1.5rem;
+                padding: 6rem 1.5rem 4rem;
             }
 
             section {
@@ -797,14 +1317,19 @@
 
             .cta-section {
                 padding: 4rem 2rem;
+                margin: 5rem 0;
+            }
+
+            .case-study-results {
+                grid-template-columns: 1fr;
             }
         }
 
         /* Scroll animations */
         .fade-in {
             opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
         }
 
         .fade-in.visible {
@@ -817,6 +1342,22 @@
     <!-- Background Elements -->
     <canvas id="matrix-canvas"></canvas>
     <div class="geometric-bg"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">SYSTEMATIC FLOW AI</div>
+            <ul class="nav-links">
+                <li><a href="#problem">Problem</a></li>
+                <li><a href="#services">Solutions</a></li>
+                <li><a href="#process">Process</a></li>
+                <li><a href="#results">Results</a></li>
+                <li><a href="#industries">Industries</a></li>
+                <li><a href="https://cal.com/ai-systems-automations" target="_blank" class="nav-cta">Book Demo</a></li>
+            </ul>
+            <button class="mobile-menu-btn">☰</button>
+        </div>
+    </nav>
 
     <!-- AI Voice Chat Button -->
     <a href="https://elevenlabs.io/app/talk-to?agent_id=agent_5401k32e0bpqf6ssva1ce5eqjdye" target="_blank" class="ai-chat-button" aria-label="Chat with AI Assistant">
@@ -831,7 +1372,7 @@
     <!-- Hero Section -->
     <section class="hero">
         <div class="hero-content">
-            <div class="hero-badge">💎 Full-Service AI Automation Solutions</div>
+            <div class="hero-badge">💎 #1 AI Automation Solutions for Service Businesses</div>
 
             <h1>
                 <span class="gradient-text">Stop Wasting Time.</span><br>
@@ -839,8 +1380,8 @@
             </h1>
 
             <p class="hero-subtitle">
-                We build AI-powered automation systems that answer every call 24/7, book appointments automatically,
-                eliminate no-shows, and recover $150K+ in lost revenue annually.
+                We build AI-powered automation systems that answer every call 24/7, eliminate no-shows,
+                and recover $150K+ in lost revenue annually. Setup in 7 days. Results guaranteed.
             </p>
 
             <div class="hero-stats">
@@ -859,38 +1400,99 @@
             </div>
 
             <div class="cta-buttons">
-                <a href="https://cal.com/ai-systems-automations" target="_blank" class="btn-primary">📅 Book Your Demo</a>
-                <a href="#services" class="btn-secondary">See How It Works →</a>
+                <a href="https://cal.com/ai-systems-automations" target="_blank" class="btn-primary">📅 Book Your Free Demo</a>
+                <a href="#problem" class="btn-secondary">See How It Works →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trusted By -->
+    <section class="trusted-by">
+        <div class="container">
+            <p>Trusted by Service Businesses Across</p>
+            <div class="trusted-logos">
+                <span>💇 Salons</span>
+                <span>🔧 HVAC</span>
+                <span>🦷 Dental</span>
+                <span>⚕️ Medical</span>
+                <span>🏡 Home Services</span>
             </div>
         </div>
     </section>
 
     <!-- Problem Section -->
-    <section class="problem-section fade-in">
+    <section id="problem" class="problem-section fade-in">
         <div class="container">
             <div class="section-header">
                 <div class="section-tag">The Problem</div>
                 <h2 class="section-title">Your Business is Bleeding Money</h2>
-                <p class="section-subtitle">Every missed call, no-show, and manual task is costing you thousands in lost revenue.</p>
+                <p class="section-subtitle">Every missed call, no-show, and manual task is costing you thousands in lost revenue every single month.</p>
             </div>
 
             <div class="problem-grid">
                 <div class="problem-card">
                     <div class="problem-icon">📞</div>
                     <h3 class="problem-title">Missed Calls = Lost Revenue</h3>
-                    <p class="problem-description">Every unanswered call is a potential customer going to your competitor. Missing just 5 calls a day costs you $50K+ annually.</p>
+                    <p class="problem-description">
+                        You can't be everywhere at once. Every unanswered call is a potential customer going straight to your competitor.
+                        Missing just 5 calls a day costs you over $50,000 annually.
+                    </p>
+                    <div class="problem-stat">$50K+/year</div>
                 </div>
 
                 <div class="problem-card">
                     <div class="problem-icon">❌</div>
                     <h3 class="problem-title">No-Shows Kill Profitability</h3>
-                    <p class="problem-description">30-40% no-show rates mean empty appointment slots, wasted time, and lost revenue that could have been prevented.</p>
+                    <p class="problem-description">
+                        30-40% no-show rates mean empty appointment slots, wasted staff time, and thousands in lost revenue that could have been prevented with simple automation.
+                    </p>
+                    <div class="problem-stat">30-40%</div>
                 </div>
 
                 <div class="problem-card">
                     <div class="problem-icon">⏰</div>
                     <h3 class="problem-title">Manual Tasks Waste Time</h3>
-                    <p class="problem-description">Your team spends 15-20 hours per week on repetitive tasks like booking, reminders, and follow-ups instead of serving customers.</p>
+                    <p class="problem-description">
+                        Your team spends 15-20 hours per week on repetitive tasks like booking appointments, sending reminders, and follow-ups instead of serving customers.
+                    </p>
+                    <div class="problem-stat">15-20 hrs/week</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Preview -->
+    <section class="solution-preview fade-in">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag">The Solution</div>
+                <h2 class="section-title">AI Automation That Never Sleeps</h2>
+                <p class="section-subtitle">Transform your business with AI that works 24/7 to capture every opportunity.</p>
+            </div>
+
+            <div class="solution-split">
+                <div class="solution-content">
+                    <h3>AI That Answers Every Call, Books Every Appointment, Captures Every Lead</h3>
+                    <p>
+                        Our AI automation systems handle everything automatically - from answering calls and booking appointments
+                        to sending reminders and following up with leads. No more missed opportunities.
+                    </p>
+                    <ul class="solution-features">
+                        <li>Answer 100% of calls with natural-sounding AI voice agents</li>
+                        <li>Automatically book appointments into your calendar</li>
+                        <li>Send smart reminders to eliminate no-shows</li>
+                        <li>Follow up with leads via SMS, email, and voice</li>
+                        <li>Qualify leads and route hot prospects to your team</li>
+                        <li>Integrate seamlessly with your existing systems</li>
+                    </ul>
+                    <a href="#services" class="btn-primary">Explore All Solutions</a>
+                </div>
+
+                <div class="solution-visual">
+                    <div class="solution-visual-content">
+                        <h4>$150K+</h4>
+                        <p>Average Annual Revenue Recovered Per Client</p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -901,86 +1503,110 @@
         <div class="container">
             <div class="section-header">
                 <div class="section-tag">Solutions</div>
-                <h2 class="section-title">AI Automation That Works 24/7</h2>
-                <p class="section-subtitle">Done-for-you systems that never sleep, never miss a beat, and never stop growing your business.</p>
+                <h2 class="section-title">Done-For-You AI Automation</h2>
+                <p class="section-subtitle">Complete automation systems that never sleep, never miss a call, and never stop growing your business.</p>
             </div>
 
             <div class="services-grid">
                 <div class="service-card">
                     <div class="service-icon">📞</div>
                     <h3 class="service-title">AI Voice Agent</h3>
-                    <p class="service-description">Your custom 24/7 AI receptionist that sounds human, books appointments, qualifies leads, and handles customer inquiries in multiple languages.</p>
+                    <p class="service-description">
+                        Your custom 24/7 AI receptionist that sounds completely human, books appointments, qualifies leads,
+                        and handles customer inquiries in multiple languages.
+                    </p>
                     <ul class="service-features">
-                        <li>Natural conversation flow</li>
-                        <li>Appointment booking & scheduling</li>
-                        <li>Lead qualification</li>
-                        <li>Bilingual capabilities</li>
-                        <li>CRM integration</li>
+                        <li>Natural conversation flow that sounds human</li>
+                        <li>Instant appointment booking & scheduling</li>
+                        <li>Smart lead qualification & routing</li>
+                        <li>Bilingual & multilingual capabilities</li>
+                        <li>Full CRM integration</li>
+                        <li>Custom scripts tailored to your business</li>
                     </ul>
                 </div>
 
                 <div class="service-card">
                     <div class="service-icon">💬</div>
                     <h3 class="service-title">Missed Call Recovery</h3>
-                    <p class="service-description">Never lose another lead. Instant SMS responses within 60 seconds, automated follow-up sequences, and booking links that capture every opportunity.</p>
+                    <p class="service-description">
+                        Never lose another lead. Our system sends instant SMS responses within 60 seconds,
+                        automated follow-up sequences, and one-click booking links.
+                    </p>
                     <ul class="service-features">
-                        <li>60-second SMS response</li>
-                        <li>Automated follow-up sequences</li>
+                        <li>60-second instant SMS response</li>
+                        <li>Automated multi-touch follow-up</li>
                         <li>One-click booking links</li>
                         <li>Lead tracking dashboard</li>
-                        <li>Hot lead alerts</li>
+                        <li>Hot lead alerts to your team</li>
+                        <li>Conversion rate optimization</li>
                     </ul>
                 </div>
 
                 <div class="service-card">
                     <div class="service-icon">📅</div>
                     <h3 class="service-title">Appointment Automation</h3>
-                    <p class="service-description">Eliminate no-shows and fill your calendar. Self-service booking, multi-stage reminders, and automatic rescheduling keep your schedule full.</p>
+                    <p class="service-description">
+                        Eliminate no-shows and fill your calendar. Self-service booking, multi-stage reminder sequences,
+                        and automatic rescheduling keep your schedule full.
+                    </p>
                     <ul class="service-features">
                         <li>Self-service booking portal</li>
-                        <li>24hr/1hr/15min reminders</li>
+                        <li>24hr/1hr/15min reminder sequences</li>
                         <li>No-show reduction protocols</li>
-                        <li>Automatic rescheduling</li>
-                        <li>Calendar sync</li>
+                        <li>Automatic rescheduling system</li>
+                        <li>Calendar sync across all platforms</li>
+                        <li>Waitlist management</li>
                     </ul>
                 </div>
 
                 <div class="service-card">
                     <div class="service-icon">🔄</div>
                     <h3 class="service-title">Lead Nurture System</h3>
-                    <p class="service-description">Turn cold leads into paying customers. Multi-channel drip campaigns via SMS, email, and voice that engage prospects at the perfect time.</p>
+                    <p class="service-description">
+                        Turn cold leads into paying customers. Automated multi-channel drip campaigns via SMS, email,
+                        and voice that engage prospects at exactly the right time.
+                    </p>
                     <ul class="service-features">
-                        <li>Multi-channel campaigns</li>
-                        <li>Behavioral triggers</li>
-                        <li>Hot lead alerts</li>
-                        <li>A/B testing</li>
-                        <li>Conversion tracking</li>
+                        <li>Multi-channel campaigns (SMS, Email, Voice)</li>
+                        <li>Behavioral triggers & automation</li>
+                        <li>Hot lead scoring & alerts</li>
+                        <li>A/B testing & optimization</li>
+                        <li>Detailed conversion tracking</li>
+                        <li>Automated re-engagement campaigns</li>
                     </ul>
                 </div>
 
                 <div class="service-card">
                     <div class="service-icon">✨</div>
                     <h3 class="service-title">Onboarding Automation</h3>
-                    <p class="service-description">Deliver a seamless client experience from day one. Automated welcome sequences, document collection, e-signatures, and payment processing.</p>
+                    <p class="service-description">
+                        Deliver a seamless client experience from day one. Automated welcome sequences, document collection,
+                        e-signatures, and payment processing.
+                    </p>
                     <ul class="service-features">
-                        <li>Welcome sequences</li>
-                        <li>Document collection</li>
+                        <li>Personalized welcome sequences</li>
+                        <li>Automated document collection</li>
                         <li>E-signature workflows</li>
-                        <li>Payment automation</li>
-                        <li>Progress tracking</li>
+                        <li>Payment automation & reminders</li>
+                        <li>Client portal access</li>
+                        <li>Progress tracking & notifications</li>
                     </ul>
                 </div>
 
                 <div class="service-card">
                     <div class="service-icon">⭐</div>
                     <h3 class="service-title">Review Automation</h3>
-                    <p class="service-description">Build your reputation on autopilot. Automated review requests across Google, Yelp, and Facebook with intelligent negative feedback filtering.</p>
+                    <p class="service-description">
+                        Build your reputation on autopilot. Automated review requests across Google, Yelp, and Facebook
+                        with intelligent negative feedback filtering.
+                    </p>
                     <ul class="service-features">
-                        <li>Multi-platform requests</li>
-                        <li>Negative feedback alerts</li>
+                        <li>Multi-platform review requests</li>
+                        <li>Negative feedback filtering & alerts</li>
                         <li>Response automation</li>
-                        <li>Review monitoring</li>
-                        <li>Reputation dashboard</li>
+                        <li>Review monitoring dashboard</li>
+                        <li>Reputation management</li>
+                        <li>Competitive analysis</li>
                     </ul>
                 </div>
             </div>
@@ -993,7 +1619,7 @@
             <div class="section-header">
                 <div class="section-tag">Process</div>
                 <h2 class="section-title">From Chaos to Automation in 7 Days</h2>
-                <p class="section-subtitle">Our proven 3-step process gets your AI systems up and running fast.</p>
+                <p class="section-subtitle">Our proven 3-step process gets your AI systems up and running fast with guaranteed results.</p>
             </div>
 
             <div class="process-timeline">
@@ -1005,6 +1631,12 @@
                             We analyze your current processes, identify revenue leaks, and map out exactly what automations will deliver the biggest ROI.
                             We'll show you where you're losing money and how to fix it.
                         </p>
+                        <ul class="step-details">
+                            <li>Complete process audit & analysis</li>
+                            <li>Revenue leak identification</li>
+                            <li>Custom automation roadmap</li>
+                            <li>ROI projections & timeline</li>
+                        </ul>
                     </div>
                     <div style="flex: 1;"></div>
                 </div>
@@ -1012,11 +1644,18 @@
                 <div class="process-step">
                     <div class="process-number">2</div>
                     <div class="process-step-content">
-                        <h3 class="step-title">Custom Build</h3>
+                        <h3 class="step-title">Custom Build & Integration</h3>
                         <p class="step-description">
-                            Our team builds and configures your AI systems, integrates with your existing tools (CRM, calendar, phone),
+                            Our team builds and configures your AI systems, integrates with your existing tools (CRM, calendar, phone system),
                             and customizes everything to match your brand and business processes.
                         </p>
+                        <ul class="step-details">
+                            <li>AI system configuration & training</li>
+                            <li>Full CRM & tool integration</li>
+                            <li>Custom scripting & branding</li>
+                            <li>Workflow automation setup</li>
+                            <li>Quality assurance testing</li>
+                        </ul>
                     </div>
                     <div style="flex: 1;"></div>
                 </div>
@@ -1027,10 +1666,84 @@
                         <h3 class="step-title">Launch & Optimize</h3>
                         <p class="step-description">
                             We train your team, go live with your automation systems, and continuously optimize based on performance data.
-                            You'll see results within the first week.
+                            You'll see measurable results within the first week.
                         </p>
+                        <ul class="step-details">
+                            <li>Team training & onboarding</li>
+                            <li>Soft launch with monitoring</li>
+                            <li>Full system activation</li>
+                            <li>Performance tracking & reporting</li>
+                            <li>Ongoing optimization & support</li>
+                        </ul>
                     </div>
                     <div style="flex: 1;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Studies -->
+    <section class="case-studies fade-in">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag">Case Studies</div>
+                <h2 class="section-title">Real Results from Real Businesses</h2>
+                <p class="section-subtitle">See how businesses like yours transformed their operations with AI automation.</p>
+            </div>
+
+            <div class="case-study-grid">
+                <div class="case-study-card">
+                    <div class="case-study-industry">🦷 Dental Practice</div>
+                    <h3 class="case-study-title">From 35% No-Shows to 8% in 60 Days</h3>
+                    <p class="case-study-description">
+                        A busy dental practice was losing thousands monthly from no-shows. We implemented our appointment automation system
+                        with smart reminders and confirmation workflows. Results in 60 days:
+                    </p>
+                    <div class="case-study-results">
+                        <div class="case-study-metric">
+                            <div class="case-study-metric-value">-77%</div>
+                            <div class="case-study-metric-label">No-Show Rate</div>
+                        </div>
+                        <div class="case-study-metric">
+                            <div class="case-study-metric-value">$8.2K</div>
+                            <div class="case-study-metric-label">Monthly Revenue Gained</div>
+                        </div>
+                        <div class="case-study-metric">
+                            <div class="case-study-metric-value">12 hrs</div>
+                            <div class="case-study-metric-label">Saved Per Week</div>
+                        </div>
+                        <div class="case-study-metric">
+                            <div class="case-study-metric-value">100%</div>
+                            <div class="case-study-metric-label">Call Answer Rate</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="case-study-card">
+                    <div class="case-study-industry">🔧 HVAC Company</div>
+                    <h3 class="case-study-title">$180K Annual Revenue Increase</h3>
+                    <p class="case-study-description">
+                        An HVAC company was missing 30% of calls during busy season. We deployed our AI Voice Agent and Missed Call Recovery system.
+                        Results in first year:
+                    </p>
+                    <div class="case-study-results">
+                        <div class="case-study-metric">
+                            <div class="case-study-metric-value">100%</div>
+                            <div class="case-study-metric-label">Calls Answered</div>
+                        </div>
+                        <div class="case-study-metric">
+                            <div class="case-study-metric-value">$180K</div>
+                            <div class="case-study-metric-label">Revenue Increase</div>
+                        </div>
+                        <div class="case-study-metric">
+                            <div class="case-study-metric-value">4.2X</div>
+                            <div class="case-study-metric-label">Lead Conversion</div>
+                        </div>
+                        <div class="case-study-metric">
+                            <div class="case-study-metric-value">18 hrs</div>
+                            <div class="case-study-metric-label">Saved Per Week</div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1042,13 +1755,13 @@
             <div class="section-header">
                 <div class="section-tag">Results</div>
                 <h2 class="section-title">Real Impact, Real Numbers</h2>
-                <p class="section-subtitle">What our clients achieve with systematic AI automation.</p>
+                <p class="section-subtitle">What our clients achieve with systematic AI automation. These aren't projections—they're actual results.</p>
             </div>
 
             <div class="results-showcase">
                 <div class="result-card">
                     <div class="result-number">$150K+</div>
-                    <p class="result-label">Average Annual Revenue Recovered</p>
+                    <p class="result-label">Average Annual Revenue Recovered Per Client</p>
                 </div>
 
                 <div class="result-card">
@@ -1065,6 +1778,70 @@
                     <div class="result-number">15-20hrs</div>
                     <p class="result-label">Saved Per Week Minimum</p>
                 </div>
+
+                <div class="result-card">
+                    <div class="result-number">40-60%</div>
+                    <p class="result-label">Reduction in No-Shows</p>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-number">7 Days</div>
+                    <p class="result-label">Average Setup Time</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Comparison -->
+    <section class="features-comparison fade-in">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag">Comparison</div>
+                <h2 class="section-title">Manual Process vs AI Automation</h2>
+                <p class="section-subtitle">See the difference systematic automation makes.</p>
+            </div>
+
+            <div class="comparison-table">
+                <div class="comparison-header">
+                    <div>Feature</div>
+                    <div>Manual</div>
+                    <div>AI Automation</div>
+                </div>
+                <div class="comparison-row">
+                    <div class="comparison-feature">24/7 Call Answering</div>
+                    <div class="comparison-check check-no">✗</div>
+                    <div class="comparison-check check-yes">✓</div>
+                </div>
+                <div class="comparison-row">
+                    <div class="comparison-feature">Instant Response Time</div>
+                    <div class="comparison-check check-no">✗</div>
+                    <div class="comparison-check check-yes">✓</div>
+                </div>
+                <div class="comparison-row">
+                    <div class="comparison-feature">Automatic Appointment Booking</div>
+                    <div class="comparison-check check-no">✗</div>
+                    <div class="comparison-check check-yes">✓</div>
+                </div>
+                <div class="comparison-row">
+                    <div class="comparison-feature">Smart Reminder System</div>
+                    <div class="comparison-check check-no">✗</div>
+                    <div class="comparison-check check-yes">✓</div>
+                </div>
+                <div class="comparison-row">
+                    <div class="comparison-feature">Lead Nurture Campaigns</div>
+                    <div class="comparison-check check-no">✗</div>
+                    <div class="comparison-check check-yes">✓</div>
+                </div>
+                <div class="comparison-row">
+                    <div class="comparison-feature">Consistent Quality</div>
+                    <div class="comparison-check check-no">✗</div>
+                    <div class="comparison-check check-yes">✓</div>
+                </div>
+                <div class="comparison-row">
+                    <div class="comparison-feature">Scales with Business</div>
+                    <div class="comparison-check check-no">✗</div>
+                    <div class="comparison-check check-yes">✓</div>
+                </div>
             </div>
         </div>
     </section>
@@ -1074,36 +1851,160 @@
         <div class="container">
             <div class="section-header">
                 <div class="section-tag">Industries</div>
-                <h2 class="section-title">Specialized for Service Businesses</h2>
+                <h2 class="section-title">Built for Service Businesses</h2>
                 <p class="section-subtitle">We've built automation systems for these industries and know exactly what works.</p>
             </div>
 
             <div class="industries-grid">
-                <div class="industry-card">💇 Salons & Barbershops</div>
-                <div class="industry-card">🔧 HVAC Companies</div>
-                <div class="industry-card">🏠 Real Estate Agencies</div>
-                <div class="industry-card">🦷 Dental Practices</div>
-                <div class="industry-card">⚕️ Medical Offices</div>
-                <div class="industry-card">💆 Chiropractic Clinics</div>
-                <div class="industry-card">⚖️ Legal Services</div>
-                <div class="industry-card">🏡 Home Services</div>
-                <div class="industry-card">🔌 Plumbing & Electrical</div>
-                <div class="industry-card">🏗️ Roofing Companies</div>
+                <div class="industry-card">
+                    <div class="industry-icon">💇</div>
+                    Salons & Barbershops
+                </div>
+                <div class="industry-card">
+                    <div class="industry-icon">🔧</div>
+                    HVAC Companies
+                </div>
+                <div class="industry-card">
+                    <div class="industry-icon">🏠</div>
+                    Real Estate Agencies
+                </div>
+                <div class="industry-card">
+                    <div class="industry-icon">🦷</div>
+                    Dental Practices
+                </div>
+                <div class="industry-card">
+                    <div class="industry-icon">⚕️</div>
+                    Medical Offices
+                </div>
+                <div class="industry-card">
+                    <div class="industry-icon">💆</div>
+                    Chiropractic Clinics
+                </div>
+                <div class="industry-card">
+                    <div class="industry-icon">⚖️</div>
+                    Legal Services
+                </div>
+                <div class="industry-card">
+                    <div class="industry-icon">🏡</div>
+                    Home Services
+                </div>
+                <div class="industry-card">
+                    <div class="industry-icon">🔌</div>
+                    Plumbing & Electrical
+                </div>
+                <div class="industry-card">
+                    <div class="industry-icon">🏗️</div>
+                    Roofing Companies
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- CTA Section -->
+    <!-- FAQ Section -->
+    <section class="faq-section fade-in">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag">FAQ</div>
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <p class="section-subtitle">Everything you need to know about AI automation for your business.</p>
+            </div>
+
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        How long does it take to set up?
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>
+                            Most clients are fully operational within 7 days. We handle everything from initial setup to integration
+                            with your existing systems. You'll see results in the first week.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Does it integrate with my current CRM and tools?
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>
+                            Yes! We integrate with all major CRMs, calendar systems, phone systems, and business tools including
+                            Salesforce, HubSpot, Google Calendar, Outlook, and more. We'll make sure everything works seamlessly together.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Will the AI sound robotic?
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>
+                            Not at all. Our AI voice agents use advanced natural language processing and sound completely human.
+                            Most customers don't realize they're speaking with AI. We can even match your brand's tone and personality.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What if I need changes or updates?
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>
+                            We provide ongoing support and optimization. Need to update scripts, add new services, or adjust workflows?
+                            We handle it all. Your system evolves as your business grows.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        How much does it cost?
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>
+                            Pricing varies based on your specific needs and business size. Most clients see a 10-15X ROI in the first year.
+                            Book a demo and we'll create a custom quote based on your requirements and show you the exact ROI projections.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What if my customers prefer talking to humans?
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>
+                            Our systems can seamlessly transfer to your team when needed. We also offer hybrid models where AI handles
+                            routine tasks (booking, reminders) while your team focuses on complex customer needs. You're always in control.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
     <section class="fade-in">
         <div class="container">
             <div class="cta-section">
                 <div class="cta-section-content">
                     <h2>Ready to Stop Losing Money?</h2>
-                    <p>Book a free demo and discover exactly how much time and revenue you can reclaim with AI automation.</p>
+                    <p>
+                        Book a free demo and discover exactly how much time and revenue you can reclaim with AI automation.
+                        See your custom ROI projections in the first call.
+                    </p>
                     <a href="https://cal.com/ai-systems-automations" target="_blank" class="btn-white">📅 Book Your Free Demo Now</a>
-                    <p style="margin-top: 2rem; font-size: 1.1rem;">
-                        Or call us: <strong>(302) 663-1204</strong> |
-                        Email: <a href="mailto:getstarted@systematicflowai.com" style="color: white; text-decoration: underline;">getstarted@systematicflowai.com</a>
+                    <p style="margin-top: 2.5rem; font-size: 1.2rem; opacity: 0.9;">
+                        <strong>Call us:</strong> (302) 663-1204 |
+                        <strong>Email:</strong> <a href="mailto:getstarted@systematicflowai.com" style="color: white; text-decoration: underline;">getstarted@systematicflowai.com</a>
                     </p>
                 </div>
             </div>
@@ -1116,37 +2017,43 @@
             <div class="footer-content">
                 <div class="footer-section">
                     <h3>SYSTEMATIC FLOW AI</h3>
-                    <p>Full-service AI automation solutions that simplify systems, automate tasks, and increase revenue.</p>
-                    <p style="margin-top: 1.5rem;">Washington DC Metro Area</p>
+                    <p>
+                        Full-service AI automation solutions that simplify systems, automate tasks, and increase revenue
+                        for service-based businesses.
+                    </p>
+                    <p style="margin-top: 2rem;">📍 Washington DC Metro Area</p>
                 </div>
 
                 <div class="footer-section">
-                    <h3>Services</h3>
+                    <h3>Solutions</h3>
                     <a href="#services">AI Voice Agent</a>
                     <a href="#services">Missed Call Recovery</a>
                     <a href="#services">Appointment Automation</a>
                     <a href="#services">Lead Nurture System</a>
+                    <a href="#services">Onboarding Automation</a>
                     <a href="#services">Review Automation</a>
                 </div>
 
                 <div class="footer-section">
                     <h3>Company</h3>
+                    <a href="#problem">The Problem</a>
                     <a href="#process">How It Works</a>
-                    <a href="#results">Results</a>
+                    <a href="#results">Results & Case Studies</a>
                     <a href="#industries">Industries</a>
                     <a href="https://cal.com/ai-systems-automations" target="_blank">Book Demo</a>
                 </div>
 
                 <div class="footer-section">
                     <h3>Contact</h3>
-                    <p>📞 (302) 663-1204</p>
+                    <p>📞 <strong>(302) 663-1204</strong></p>
                     <p>✉️ getstarted@systematicflowai.com</p>
-                    <a href="https://cal.com/ai-systems-automations" target="_blank">📅 Book Consultation</a>
+                    <a href="https://cal.com/ai-systems-automations" target="_blank">📅 Book Free Consultation</a>
+                    <a href="https://elevenlabs.io/app/talk-to?agent_id=agent_5401k32e0bpqf6ssva1ce5eqjdye" target="_blank">💬 Chat with AI Demo</a>
                 </div>
             </div>
 
             <div class="footer-bottom">
-                <p>© 2025 Systematic Flow AI. All rights reserved.</p>
+                <p>© 2025 Systematic Flow AI. All rights reserved. | Transforming Service Businesses with AI Automation</p>
             </div>
         </div>
     </footer>
@@ -1204,6 +2111,16 @@
             canvas.height = window.innerHeight;
         });
 
+        // Navbar scroll effect
+        const navbar = document.querySelector('.navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
         // Smooth scroll
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
@@ -1215,10 +2132,25 @@
             });
         });
 
+        // FAQ Accordion
+        document.querySelectorAll('.faq-item').forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                // Close all other items
+                document.querySelectorAll('.faq-item').forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+                // Toggle current item
+                item.classList.toggle('active');
+            });
+        });
+
         // Intersection Observer for fade-in animations
         const observerOptions = {
             threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
+            rootMargin: '0px 0px -100px 0px'
         };
 
         const observer = new IntersectionObserver((entries) => {
@@ -1233,11 +2165,15 @@
             observer.observe(section);
         });
 
-        // Individual card stagger animations
-        const cards = document.querySelectorAll('.service-card, .problem-card, .result-card, .industry-card');
-        cards.forEach((card, index) => {
-            card.style.animationDelay = `${index * 0.1}s`;
-        });
+        // Mobile menu toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            });
+        }
     </script>
 </body>
 </html>
