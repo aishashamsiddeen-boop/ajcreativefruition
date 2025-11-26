@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Systematic Flow AI | Full Service Automation Solutions</title>
+    <title>Systematic Flow AI | AI-Powered Business Automation That Works 24/7</title>
+    <meta name="description" content="Stop wasting time and missing revenue. Full-service AI automation solutions that answer calls 24/7, book appointments, and recover $150K+ in lost revenue.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,11 +29,6 @@
             --gray: #64748b;
             --gray-light: #cbd5e1;
             --white: #ffffff;
-            --gradient-blue: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            --gradient-pink: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-            --gradient-cyan: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
-            --gradient-green: linear-gradient(135deg, #10b981 0%, #059669 100%);
-            --gradient-orange: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
         }
 
         body {
@@ -43,7 +39,7 @@
             overflow-x: hidden;
         }
 
-        /* Matrix Canvas - Cleaner, more subtle */
+        /* Matrix Canvas */
         #matrix-canvas {
             position: fixed;
             top: 0;
@@ -51,11 +47,11 @@
             width: 100%;
             height: 100%;
             z-index: 0;
-            opacity: 0.15;
+            opacity: 0.12;
             pointer-events: none;
         }
 
-        /* Geometric Grid - More subtle */
+        /* Geometric Grid */
         .geometric-bg {
             position: fixed;
             top: 0;
@@ -82,7 +78,7 @@
             right: 30px;
             width: 70px;
             height: 70px;
-            background: var(--gradient-pink);
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -96,29 +92,11 @@
 
         .ai-chat-button:hover {
             transform: scale(1.1);
-            box-shadow: 0 15px 50px rgba(236, 72, 153, 0.7);
         }
 
         @keyframes pulse-chat {
             0%, 100% { box-shadow: 0 10px 40px rgba(236, 72, 153, 0.5); }
             50% { box-shadow: 0 10px 60px rgba(236, 72, 153, 0.8); }
-        }
-
-        .ai-chat-button::before {
-            content: '';
-            position: absolute;
-            top: -5px;
-            left: -5px;
-            right: -5px;
-            bottom: -5px;
-            border: 2px solid rgba(236, 72, 153, 0.5);
-            border-radius: 50%;
-            animation: ripple-chat 2s ease-out infinite;
-        }
-
-        @keyframes ripple-chat {
-            0% { transform: scale(1); opacity: 1; }
-            100% { transform: scale(1.4); opacity: 0; }
         }
 
         .ai-chat-button svg {
@@ -127,36 +105,23 @@
             fill: white;
         }
 
-        .ai-chat-tooltip {
-            position: absolute;
-            right: 85px;
-            bottom: 20px;
-            background: rgba(255, 255, 255, 0.95);
-            color: var(--dark);
-            padding: 0.75rem 1.25rem;
-            border-radius: 12px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            white-space: nowrap;
-            opacity: 0;
-            transform: translateX(10px);
-            transition: all 0.3s ease;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 10;
         }
 
-        .ai-chat-button:hover .ai-chat-tooltip {
-            opacity: 1;
-            transform: translateX(0);
-        }
-
-        /* Hero Section - Cleaner spacing */
+        /* Hero Section */
         .hero {
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 4rem 2rem;
+            padding: 6rem 2rem;
             position: relative;
             overflow: hidden;
         }
@@ -168,13 +133,12 @@
             right: -50%;
             width: 200%;
             height: 200%;
-            background: radial-gradient(circle, rgba(37, 99, 235, 0.1) 0%, transparent 50%),
-                        radial-gradient(circle at 80% 20%, rgba(236, 72, 153, 0.1) 0%, transparent 50%),
-                        radial-gradient(circle at 20% 80%, rgba(6, 182, 212, 0.1) 0%, transparent 50%);
-            animation: pulse-multi 8s ease-in-out infinite;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(236, 72, 153, 0.15) 0%, transparent 50%);
+            animation: pulse-glow 8s ease-in-out infinite;
         }
 
-        @keyframes pulse-multi {
+        @keyframes pulse-glow {
             0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.5; }
             50% { transform: scale(1.1) rotate(5deg); opacity: 0.8; }
         }
@@ -186,17 +150,16 @@
             z-index: 10;
         }
 
-        /* Hero Badge - More spacing below */
         .hero-badge {
             display: inline-block;
             padding: 0.75rem 2rem;
-            background: rgba(37, 99, 235, 0.1);
-            border: 1px solid rgba(37, 99, 235, 0.3);
+            background: rgba(6, 182, 212, 0.15);
+            border: 1px solid rgba(6, 182, 212, 0.3);
             border-radius: 50px;
-            font-size: 1rem;
+            font-size: 0.95rem;
             font-weight: 600;
             letter-spacing: 2px;
-            margin-bottom: 5rem;
+            margin-bottom: 3rem;
             color: var(--primary-cyan);
             text-transform: uppercase;
             box-shadow: 0 0 30px rgba(6, 182, 212, 0.3);
@@ -204,63 +167,20 @@
         }
 
         @keyframes fadeInDown {
-            from {
-                opacity: 0;
-                transform: translateY(-30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Animated Headline Container - Clean spacing */
-        .hero-headline-wrapper {
-            min-height: 240px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 4rem;
-            position: relative;
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .hero h1 {
-            font-size: clamp(2.5rem, 8vw, 5.5rem);
+            font-size: clamp(3rem, 10vw, 6.5rem);
             font-weight: 900;
             line-height: 1.1;
-            margin: 0;
-            letter-spacing: -0.02em;
+            margin-bottom: 2rem;
+            letter-spacing: -0.03em;
         }
 
-        .animated-text-line {
-            position: absolute;
-            width: 100%;
-            text-align: center;
-            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .animated-text-line.active {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-        }
-
-        .animated-text-line.hidden {
-            opacity: 0;
-            transform: translateY(-50px) scale(0.9);
-        }
-
-        .gradient-text-1 {
+        .gradient-text {
             background: linear-gradient(135deg, #667eea 0%, #06b6d4 50%, #667eea 100%);
-            background-size: 200% auto;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: gradientShift 4s ease infinite;
-        }
-
-        .gradient-text-2 {
-            background: linear-gradient(135deg, #f093fb 0%, #f97316 50%, #f093fb 100%);
             background-size: 200% auto;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -275,127 +195,86 @@
         }
 
         .hero-subtitle {
-            font-size: clamp(1.1rem, 3vw, 1.4rem);
+            font-size: clamp(1.2rem, 3vw, 1.6rem);
             color: var(--gray-light);
             max-width: 900px;
-            margin: 0 auto 3.5rem;
+            margin: 0 auto 3rem;
             font-weight: 400;
             line-height: 1.8;
             animation: fadeInUp 1s ease-out 0.3s both;
         }
 
         @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .hero-stats {
             display: flex;
             gap: 3rem;
             justify-content: center;
-            margin-bottom: 3rem;
+            margin-bottom: 3.5rem;
             flex-wrap: wrap;
             animation: fadeInUp 1s ease-out 0.5s both;
         }
 
-        .stat {
+        .stat-box {
             text-align: center;
-            padding: 2rem 1.5rem;
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 2rem 2rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 16px;
-            min-width: 180px;
+            min-width: 200px;
             transition: all 0.3s ease;
             backdrop-filter: blur(10px);
         }
 
-        .stat:nth-child(1) { border-color: rgba(37, 99, 235, 0.3); }
-        .stat:nth-child(2) { border-color: rgba(236, 72, 153, 0.3); }
-        .stat:nth-child(3) { border-color: rgba(16, 185, 129, 0.3); }
-
-        .stat:hover {
-            transform: translateY(-8px);
-        }
-
-        .stat:nth-child(1):hover {
-            border-color: rgba(37, 99, 235, 0.6);
-            box-shadow: 0 15px 40px rgba(37, 99, 235, 0.3);
-            background: rgba(37, 99, 235, 0.05);
-        }
-        .stat:nth-child(2):hover {
-            border-color: rgba(236, 72, 153, 0.6);
-            box-shadow: 0 15px 40px rgba(236, 72, 153, 0.3);
-            background: rgba(236, 72, 153, 0.05);
-        }
-        .stat:nth-child(3):hover {
-            border-color: rgba(16, 185, 129, 0.6);
-            box-shadow: 0 15px 40px rgba(16, 185, 129, 0.3);
-            background: rgba(16, 185, 129, 0.05);
+        .stat-box:hover {
+            transform: translateY(-10px);
+            border-color: rgba(6, 182, 212, 0.5);
+            box-shadow: 0 20px 60px rgba(6, 182, 212, 0.3);
         }
 
         .stat-number {
-            font-size: 2.8rem;
+            font-size: 3.2rem;
             font-weight: 900;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
             margin-bottom: 0.5rem;
-            letter-spacing: -0.02em;
-        }
-
-        .stat:nth-child(1) .stat-number {
-            background: var(--gradient-blue);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .stat:nth-child(2) .stat-number {
-            background: var(--gradient-pink);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .stat:nth-child(3) .stat-number {
-            background: var(--gradient-green);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
         }
 
         .stat-label {
-            font-size: 0.95rem;
+            font-size: 1rem;
             color: var(--gray);
-            margin-top: 0.5rem;
             font-weight: 500;
         }
 
         .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
             animation: fadeInUp 1s ease-out 0.7s both;
         }
 
-        .cta-primary {
+        .btn-primary {
             display: inline-block;
-            padding: 1.3rem 3rem;
-            background: var(--gradient-pink);
+            padding: 1.4rem 3.5rem;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
             color: var(--white);
             text-decoration: none;
             border-radius: 12px;
             font-weight: 700;
-            font-size: 1.15rem;
+            font-size: 1.2rem;
             transition: all 0.3s ease;
-            border: none;
-            cursor: pointer;
-            box-shadow: 0 10px 40px rgba(236, 72, 153, 0.4);
+            box-shadow: 0 10px 40px rgba(236, 72, 153, 0.5);
             position: relative;
             overflow: hidden;
         }
 
-        .cta-primary::before {
+        .btn-primary::before {
             content: '';
             position: absolute;
             top: 0;
@@ -406,113 +285,143 @@
             transition: left 0.5s;
         }
 
-        .cta-primary:hover::before {
+        .btn-primary:hover::before {
             left: 100%;
         }
 
-        .cta-primary:hover {
+        .btn-primary:hover {
             transform: translateY(-3px);
-            box-shadow: 0 15px 50px rgba(236, 72, 153, 0.6);
+            box-shadow: 0 15px 50px rgba(236, 72, 153, 0.7);
         }
 
-        .cta-secondary {
+        .btn-secondary {
             display: inline-block;
-            padding: 1.3rem 3rem;
+            padding: 1.4rem 3.5rem;
             background: rgba(6, 182, 212, 0.1);
             color: var(--primary-cyan);
             text-decoration: none;
             border-radius: 12px;
             font-weight: 700;
-            font-size: 1.15rem;
+            font-size: 1.2rem;
             transition: all 0.3s ease;
             border: 1px solid rgba(6, 182, 212, 0.3);
-            margin-left: 1rem;
             backdrop-filter: blur(10px);
         }
 
-        .cta-secondary:hover {
+        .btn-secondary:hover {
             background: rgba(6, 182, 212, 0.2);
-            border-color: rgba(6, 182, 212, 0.5);
+            border-color: rgba(6, 182, 212, 0.6);
             transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.3);
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.4);
         }
 
-        /* Container */
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-            position: relative;
-            z-index: 10;
-        }
-
-        /* Section */
+        /* Section Styling */
         section {
-            padding: 6rem 0;
+            padding: 8rem 0;
             position: relative;
         }
 
         .section-header {
             text-align: center;
-            margin-bottom: 4rem;
+            margin-bottom: 5rem;
         }
 
         .section-tag {
             display: inline-block;
-            padding: 0.5rem 1.5rem;
+            padding: 0.6rem 1.8rem;
             background: rgba(139, 92, 246, 0.1);
             border: 1px solid rgba(139, 92, 246, 0.3);
             border-radius: 50px;
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             font-weight: 600;
-            letter-spacing: 1px;
+            letter-spacing: 2px;
             text-transform: uppercase;
             color: var(--primary-purple);
-            margin-bottom: 1rem;
+            margin-bottom: 1.5rem;
         }
 
         .section-title {
-            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
             font-weight: 900;
-            margin-bottom: 1rem;
+            margin-bottom: 1.5rem;
             line-height: 1.2;
             letter-spacing: -0.02em;
         }
 
         .section-subtitle {
-            font-size: 1.2rem;
+            font-size: 1.3rem;
             color: var(--gray);
-            max-width: 700px;
+            max-width: 800px;
             margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* Problem Section */
+        .problem-section {
+            background: rgba(220, 38, 38, 0.05);
+            border-top: 1px solid rgba(220, 38, 38, 0.2);
+            border-bottom: 1px solid rgba(220, 38, 38, 0.2);
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+
+        .problem-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(220, 38, 38, 0.3);
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .problem-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(220, 38, 38, 0.6);
+            box-shadow: 0 20px 60px rgba(220, 38, 38, 0.3);
+        }
+
+        .problem-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .problem-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #fca5a5;
+        }
+
+        .problem-description {
+            color: var(--gray-light);
+            font-size: 1.1rem;
+            line-height: 1.7;
         }
 
         /* Services Grid */
         .services-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
         }
 
         .service-card {
             background: rgba(255, 255, 255, 0.02);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            border-radius: 20px;
-            padding: 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 3rem;
             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
             cursor: pointer;
             position: relative;
             overflow: hidden;
             backdrop-filter: blur(10px);
         }
-
-        .service-card:nth-child(1) { border-color: rgba(37, 99, 235, 0.2); }
-        .service-card:nth-child(2) { border-color: rgba(139, 92, 246, 0.2); }
-        .service-card:nth-child(3) { border-color: rgba(6, 182, 212, 0.2); }
-        .service-card:nth-child(4) { border-color: rgba(236, 72, 153, 0.2); }
-        .service-card:nth-child(5) { border-color: rgba(16, 185, 129, 0.2); }
-        .service-card:nth-child(6) { border-color: rgba(249, 115, 22, 0.2); }
-        .service-card:nth-child(7) { border-color: rgba(139, 92, 246, 0.2); }
 
         .service-card::before {
             content: '';
@@ -521,283 +430,235 @@
             left: 0;
             width: 100%;
             height: 100%;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, transparent 100%);
             opacity: 0;
             transition: opacity 0.4s ease;
         }
 
-        .service-card:nth-child(1)::before { background: var(--gradient-blue); }
-        .service-card:nth-child(2)::before { background: var(--gradient-blue); }
-        .service-card:nth-child(3)::before { background: var(--gradient-cyan); }
-        .service-card:nth-child(4)::before { background: var(--gradient-pink); }
-        .service-card:nth-child(5)::before { background: var(--gradient-green); }
-        .service-card:nth-child(6)::before { background: var(--gradient-orange); }
-        .service-card:nth-child(7)::before { background: var(--gradient-blue); }
-
         .service-card:hover::before {
-            opacity: 0.08;
+            opacity: 1;
         }
 
         .service-card:hover {
-            transform: translateY(-8px) scale(1.02);
-            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.25);
+            transform: translateY(-12px) scale(1.02);
+            border-color: rgba(102, 126, 234, 0.5);
+            box-shadow: 0 25px 70px rgba(102, 126, 234, 0.3);
         }
-
-        .service-card:nth-child(1):hover { border-color: rgba(37, 99, 235, 0.5); box-shadow: 0 20px 60px rgba(37, 99, 235, 0.3); }
-        .service-card:nth-child(2):hover { border-color: rgba(139, 92, 246, 0.5); box-shadow: 0 20px 60px rgba(139, 92, 246, 0.3); }
-        .service-card:nth-child(3):hover { border-color: rgba(6, 182, 212, 0.5); box-shadow: 0 20px 60px rgba(6, 182, 212, 0.3); }
-        .service-card:nth-child(4):hover { border-color: rgba(236, 72, 153, 0.5); box-shadow: 0 20px 60px rgba(236, 72, 153, 0.3); }
-        .service-card:nth-child(5):hover { border-color: rgba(16, 185, 129, 0.5); box-shadow: 0 20px 60px rgba(16, 185, 129, 0.3); }
-        .service-card:nth-child(6):hover { border-color: rgba(249, 115, 22, 0.5); box-shadow: 0 20px 60px rgba(249, 115, 22, 0.3); }
-        .service-card:nth-child(7):hover { border-color: rgba(139, 92, 246, 0.5); box-shadow: 0 20px 60px rgba(139, 92, 246, 0.3); }
 
         .service-icon {
-            width: 70px;
-            height: 70px;
-            border-radius: 18px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2rem;
-            margin-bottom: 1.5rem;
-            position: relative;
-            z-index: 1;
-            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
-        }
-
-        .service-card:nth-child(1) .service-icon { background: var(--gradient-blue); }
-        .service-card:nth-child(2) .service-icon { background: var(--gradient-blue); }
-        .service-card:nth-child(3) .service-icon { background: var(--gradient-cyan); }
-        .service-card:nth-child(4) .service-icon { background: var(--gradient-pink); }
-        .service-card:nth-child(5) .service-icon { background: var(--gradient-green); }
-        .service-card:nth-child(6) .service-icon { background: var(--gradient-orange); }
-        .service-card:nth-child(7) .service-icon { background: var(--gradient-blue); }
-
-        .service-title {
-            font-size: 1.5rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-            position: relative;
-            z-index: 1;
-        }
-
-        .service-description {
-            color: var(--gray);
-            font-size: 1rem;
-            line-height: 1.7;
-            position: relative;
-            z-index: 1;
-        }
-
-        /* Process Section */
-        .process-steps {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 3rem;
-            margin-top: 4rem;
-        }
-
-        .process-step {
-            text-align: center;
-            position: relative;
-            padding: 2rem;
-            background: rgba(255, 255, 255, 0.02);
+            width: 80px;
+            height: 80px;
             border-radius: 20px;
-            transition: all 0.3s ease;
-        }
-
-        .process-step:hover {
-            background: rgba(255, 255, 255, 0.04);
-            transform: translateY(-5px);
-        }
-
-        .step-number {
-            width: 90px;
-            height: 90px;
-            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 2.5rem;
-            font-weight: 900;
-            margin: 0 auto 1.5rem;
-            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.4);
+            margin-bottom: 2rem;
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        .service-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+        }
+
+        .service-description {
+            color: var(--gray-light);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .service-features {
+            list-style: none;
+            padding: 0;
+        }
+
+        .service-features li {
+            padding: 0.75rem 0;
+            color: var(--gray);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 1rem;
+        }
+
+        .service-features li:before {
+            content: "✓ ";
+            color: var(--primary-green);
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        /* How It Works */
+        .process-timeline {
+            max-width: 1000px;
+            margin: 5rem auto;
             position: relative;
         }
 
-        .process-step:nth-child(1) .step-number { background: var(--gradient-cyan); }
-        .process-step:nth-child(2) .step-number { background: var(--gradient-pink); }
-        .process-step:nth-child(3) .step-number { background: var(--gradient-green); }
-
-        .step-number::before {
+        .process-timeline::before {
             content: '';
             position: absolute;
-            top: -5px;
-            left: -5px;
-            right: -5px;
-            bottom: -5px;
-            border: 2px solid;
-            border-radius: 50%;
-            animation: ripple 2s ease-out infinite;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, rgba(6, 182, 212, 0.5), rgba(236, 72, 153, 0.5));
+            transform: translateX(-50%);
         }
 
-        .process-step:nth-child(1) .step-number::before { border-color: rgba(6, 182, 212, 0.5); }
-        .process-step:nth-child(2) .step-number::before { border-color: rgba(236, 72, 153, 0.5); }
-        .process-step:nth-child(3) .step-number::before { border-color: rgba(16, 185, 129, 0.5); }
+        .process-step {
+            display: flex;
+            gap: 4rem;
+            margin-bottom: 6rem;
+            position: relative;
+        }
 
-        @keyframes ripple {
-            0% { transform: scale(1); opacity: 1; }
-            100% { transform: scale(1.2); opacity: 0; }
+        .process-step:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .process-step-content {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .process-step-content:hover {
+            transform: scale(1.05);
+            border-color: rgba(6, 182, 212, 0.5);
+            box-shadow: 0 20px 60px rgba(6, 182, 212, 0.3);
+        }
+
+        .process-number {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: 900;
+            box-shadow: 0 15px 50px rgba(6, 182, 212, 0.5);
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
         }
 
         .step-title {
-            font-size: 1.6rem;
-            font-weight: 700;
+            font-size: 2rem;
+            font-weight: 800;
             margin-bottom: 1rem;
         }
 
         .step-description {
-            color: var(--gray);
-            font-size: 1.05rem;
-            line-height: 1.7;
+            color: var(--gray-light);
+            font-size: 1.15rem;
+            line-height: 1.8;
         }
 
         /* Results Section */
-        .results-grid {
+        .results-showcase {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
         }
 
         .result-card {
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            border-radius: 16px;
-            padding: 3rem 2rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid rgba(16, 185, 129, 0.3);
+            border-radius: 24px;
+            padding: 3.5rem 2.5rem;
             text-align: center;
             transition: all 0.3s ease;
-            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
         }
 
-        .result-card:nth-child(1) { border-color: rgba(37, 99, 235, 0.3); }
-        .result-card:nth-child(2) { border-color: rgba(236, 72, 153, 0.3); }
-        .result-card:nth-child(3) { border-color: rgba(6, 182, 212, 0.3); }
-        .result-card:nth-child(4) { border-color: rgba(16, 185, 129, 0.3); }
+        .result-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .result-card:hover::before {
+            opacity: 1;
+        }
 
         .result-card:hover {
-            transform: translateY(-8px);
-        }
-
-        .result-card:nth-child(1):hover {
-            border-color: rgba(37, 99, 235, 0.6);
-            box-shadow: 0 15px 40px rgba(37, 99, 235, 0.3);
-            background: rgba(37, 99, 235, 0.05);
-        }
-        .result-card:nth-child(2):hover {
-            border-color: rgba(236, 72, 153, 0.6);
-            box-shadow: 0 15px 40px rgba(236, 72, 153, 0.3);
-            background: rgba(236, 72, 153, 0.05);
-        }
-        .result-card:nth-child(3):hover {
-            border-color: rgba(6, 182, 212, 0.6);
-            box-shadow: 0 15px 40px rgba(6, 182, 212, 0.3);
-            background: rgba(6, 182, 212, 0.05);
-        }
-        .result-card:nth-child(4):hover {
+            transform: translateY(-10px);
             border-color: rgba(16, 185, 129, 0.6);
-            box-shadow: 0 15px 40px rgba(16, 185, 129, 0.3);
-            background: rgba(16, 185, 129, 0.05);
+            box-shadow: 0 25px 70px rgba(16, 185, 129, 0.4);
         }
 
         .result-number {
-            font-size: 3.5rem;
+            font-size: 4rem;
             font-weight: 900;
-            margin-bottom: 0.5rem;
-            letter-spacing: -0.02em;
-        }
-
-        .result-card:nth-child(1) .result-number {
-            background: var(--gradient-blue);
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-        }
-
-        .result-card:nth-child(2) .result-number {
-            background: var(--gradient-pink);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .result-card:nth-child(3) .result-number {
-            background: var(--gradient-cyan);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .result-card:nth-child(4) .result-number {
-            background: var(--gradient-green);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            margin-bottom: 1rem;
+            line-height: 1;
         }
 
         .result-label {
-            color: var(--gray);
-            font-size: 1.05rem;
-            font-weight: 500;
+            color: var(--gray-light);
+            font-size: 1.15rem;
+            font-weight: 600;
+            line-height: 1.5;
         }
 
-        /* Industries Section */
+        /* Industries */
         .industries-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 1.5rem;
-            margin-top: 3rem;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
         }
 
-        .industry-tag {
+        .industry-card {
             background: rgba(255, 255, 255, 0.02);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 12px;
-            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 2rem;
             text-align: center;
             font-weight: 600;
-            font-size: 1rem;
+            font-size: 1.1rem;
             transition: all 0.3s ease;
             color: var(--gray-light);
-            backdrop-filter: blur(10px);
         }
 
-        .industry-tag:hover {
+        .industry-card:hover {
             color: #ffffff;
-            transform: translateY(-5px) scale(1.05);
-            border-color: rgba(139, 92, 246, 0.5);
-            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.3);
-        }
-
-        .industry-tag:nth-child(odd):hover {
-            background: rgba(6, 182, 212, 0.1);
-            border-color: rgba(6, 182, 212, 0.5);
-            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.3);
-        }
-
-        .industry-tag:nth-child(even):hover {
-            background: rgba(236, 72, 153, 0.1);
-            border-color: rgba(236, 72, 153, 0.5);
-            box-shadow: 0 10px 30px rgba(236, 72, 153, 0.3);
+            transform: translateY(-8px) scale(1.05);
+            border-color: rgba(139, 92, 246, 0.6);
+            box-shadow: 0 15px 40px rgba(139, 92, 246, 0.4);
+            background: rgba(139, 92, 246, 0.1);
         }
 
         /* CTA Section */
         .cta-section {
-            background: var(--gradient-blue);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             border-radius: 30px;
-            padding: 5rem 3rem;
+            padding: 6rem 4rem;
             text-align: center;
             position: relative;
             overflow: hidden;
+            margin: 6rem 0;
         }
 
         .cta-section::before {
@@ -808,8 +669,8 @@
             width: 200%;
             height: 200%;
             background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
-            background-size: 30px 30px;
-            animation: gridScroll 15s linear infinite;
+            background-size: 40px 40px;
+            animation: gridScroll 20s linear infinite;
         }
 
         .cta-section-content {
@@ -818,182 +679,147 @@
         }
 
         .cta-section h2 {
-            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
             font-weight: 900;
-            margin-bottom: 1.5rem;
+            margin-bottom: 2rem;
             letter-spacing: -0.02em;
         }
 
         .cta-section p {
-            font-size: 1.3rem;
-            margin-bottom: 2.5rem;
+            font-size: 1.5rem;
+            margin-bottom: 3rem;
             opacity: 0.95;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
         }
 
-        .cta-white {
+        .btn-white {
             background: var(--white);
             color: var(--dark);
-            padding: 1.3rem 3rem;
+            padding: 1.5rem 4rem;
             border-radius: 12px;
             font-weight: 700;
-            font-size: 1.15rem;
+            font-size: 1.3rem;
             text-decoration: none;
             display: inline-block;
             transition: all 0.3s ease;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
         }
 
-        .cta-white:hover {
-            transform: translateY(-3px) scale(1.05);
-            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+        .btn-white:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
         }
 
         /* Footer */
         footer {
-            padding: 3rem 0;
-            text-align: center;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-            position: relative;
+            padding: 4rem 0 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         .footer-content {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 1.5rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
         }
 
-        .footer-logo {
-            font-size: 1.5rem;
-            font-weight: 900;
-            background: var(--gradient-pink);
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            letter-spacing: -0.01em;
         }
 
-        .footer-links {
-            display: flex;
-            gap: 2rem;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
-        .footer-links a {
+        .footer-section p,
+        .footer-section a {
             color: var(--gray);
             text-decoration: none;
+            display: block;
+            margin-bottom: 0.75rem;
             transition: color 0.3s ease;
-            font-weight: 500;
         }
 
-        .footer-links a:hover {
+        .footer-section a:hover {
             color: var(--primary-cyan);
         }
 
-        .footer-contact {
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
             color: var(--gray);
-            font-size: 0.95rem;
         }
 
         /* Responsive */
+        @media (max-width: 1024px) {
+            .process-timeline::before {
+                display: none;
+            }
+
+            .process-step,
+            .process-step:nth-child(even) {
+                flex-direction: column;
+            }
+
+            .process-number {
+                position: relative;
+                left: auto;
+                transform: none;
+                margin: 0 auto 2rem;
+            }
+        }
+
         @media (max-width: 768px) {
             .hero {
-                padding: 3rem 1.5rem;
+                padding: 4rem 1.5rem;
             }
 
-            .hero-badge {
-                margin-bottom: 3rem;
-                font-size: 0.9rem;
-                padding: 0.6rem 1.5rem;
-            }
-
-            .hero-headline-wrapper {
-                min-height: 180px;
-                margin-bottom: 3rem;
-            }
-
-            .hero h1 {
-                font-size: 2.2rem;
+            section {
+                padding: 5rem 0;
             }
 
             .hero-stats {
                 gap: 1.5rem;
             }
 
-            .cta-secondary {
-                margin-left: 0;
-                margin-top: 1rem;
+            .cta-buttons {
+                flex-direction: column;
             }
 
-            section {
-                padding: 4rem 0;
-            }
-
-            .services-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .process-steps {
-                grid-template-columns: 1fr;
-            }
-
-            .results-grid {
-                grid-template-columns: 1fr;
-            }
-
+            .services-grid,
             .industries-grid {
-                grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-            }
-
-            .ai-chat-button {
-                width: 60px;
-                height: 60px;
-                bottom: 20px;
-                right: 20px;
-            }
-
-            .ai-chat-button svg {
-                width: 28px;
-                height: 28px;
-            }
-
-            .ai-chat-tooltip {
-                display: none;
+                grid-template-columns: 1fr;
             }
 
             .cta-section {
-                padding: 3rem 2rem;
+                padding: 4rem 2rem;
             }
         }
 
-        html {
-            scroll-behavior: smooth;
-        }
-
-        /* Scroll fade-in animation */
-        .fade-in-section {
+        /* Scroll animations */
+        .fade-in {
             opacity: 0;
             transform: translateY(30px);
             transition: opacity 0.6s ease-out, transform 0.6s ease-out;
         }
 
-        .fade-in-section.is-visible {
+        .fade-in.visible {
             opacity: 1;
             transform: translateY(0);
         }
     </style>
 </head>
 <body>
-    <!-- Matrix Background Canvas -->
+    <!-- Background Elements -->
     <canvas id="matrix-canvas"></canvas>
-
-    <!-- Geometric Grid Background -->
     <div class="geometric-bg"></div>
 
     <!-- AI Voice Chat Button -->
-    <a href="https://elevenlabs.io/app/talk-to?agent_id=agent_5401k32e0bpqf6ssva1ce5eqjdye" target="_blank" class="ai-chat-button">
-        <span class="ai-chat-tooltip">💬 Chat with Lailah AI</span>
+    <a href="https://elevenlabs.io/app/talk-to?agent_id=agent_5401k32e0bpqf6ssva1ce5eqjdye" target="_blank" class="ai-chat-button" aria-label="Chat with AI Assistant">
         <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="M12 2C6.48 2 2 6.48 2 12c0 1.54.36 3 .97 4.29L2 22l5.71-.97C9 21.64 10.46 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18c-1.38 0-2.68-.32-3.83-.88l-.27-.15-2.83.48.48-2.83-.15-.27C4.32 14.68 4 13.38 4 12c0-4.41 3.59-8 8-8s8 3.59 8 8-3.59 8-8 8z"/>
             <circle cx="8" cy="12" r="1.5"/>
@@ -1005,137 +831,221 @@
     <!-- Hero Section -->
     <section class="hero">
         <div class="hero-content">
-            <div class="hero-badge">Systematic Flow AI</div>
+            <div class="hero-badge">💎 Full-Service AI Automation Solutions</div>
 
-            <div class="hero-headline-wrapper">
-                <h1 class="animated-text-line active">
-                    <span class="gradient-text-1">Stop Wasting Time</span>
-                </h1>
-                <h1 class="animated-text-line hidden">
-                    <span class="gradient-text-2">Stop Missing Revenue</span>
-                </h1>
-            </div>
+            <h1>
+                <span class="gradient-text">Stop Wasting Time.</span><br>
+                Stop Missing Revenue.
+            </h1>
 
-            <p class="hero-subtitle">A full-service automation solutions group that infuses AI to simplify and automate systems and tasks to improve efficiency, save time, and increase revenue.</p>
+            <p class="hero-subtitle">
+                We build AI-powered automation systems that answer every call 24/7, book appointments automatically,
+                eliminate no-shows, and recover $150K+ in lost revenue annually.
+            </p>
 
             <div class="hero-stats">
-                <div class="stat">
+                <div class="stat-box">
                     <div class="stat-number">100%</div>
                     <div class="stat-label">Call Answer Rate</div>
                 </div>
-                <div class="stat">
+                <div class="stat-box">
                     <div class="stat-number">40-60%</div>
                     <div class="stat-label">Fewer No-Shows</div>
                 </div>
-                <div class="stat">
-                    <div class="stat-number">15+hrs</div>
+                <div class="stat-box">
+                    <div class="stat-number">15+ hrs</div>
                     <div class="stat-label">Saved Per Week</div>
                 </div>
             </div>
 
             <div class="cta-buttons">
-                <a href="https://cal.com/ai-systems-automations" target="_blank" class="cta-primary">Book Demo</a>
-                <a href="#services" class="cta-secondary">See How It Works</a>
+                <a href="https://cal.com/ai-systems-automations" target="_blank" class="btn-primary">📅 Book Your Demo</a>
+                <a href="#services" class="btn-secondary">See How It Works →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem-section fade-in">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-tag">The Problem</div>
+                <h2 class="section-title">Your Business is Bleeding Money</h2>
+                <p class="section-subtitle">Every missed call, no-show, and manual task is costing you thousands in lost revenue.</p>
+            </div>
+
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <div class="problem-icon">📞</div>
+                    <h3 class="problem-title">Missed Calls = Lost Revenue</h3>
+                    <p class="problem-description">Every unanswered call is a potential customer going to your competitor. Missing just 5 calls a day costs you $50K+ annually.</p>
+                </div>
+
+                <div class="problem-card">
+                    <div class="problem-icon">❌</div>
+                    <h3 class="problem-title">No-Shows Kill Profitability</h3>
+                    <p class="problem-description">30-40% no-show rates mean empty appointment slots, wasted time, and lost revenue that could have been prevented.</p>
+                </div>
+
+                <div class="problem-card">
+                    <div class="problem-icon">⏰</div>
+                    <h3 class="problem-title">Manual Tasks Waste Time</h3>
+                    <p class="problem-description">Your team spends 15-20 hours per week on repetitive tasks like booking, reminders, and follow-ups instead of serving customers.</p>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- Services Section -->
-    <section id="services" class="fade-in-section">
+    <section id="services" class="fade-in">
         <div class="container">
             <div class="section-header">
-                <div class="section-tag">Services</div>
-                <h2 class="section-title">What We Do</h2>
-                <p class="section-subtitle">Done-for-you AI automation solutions that work 24/7 to grow your business</p>
+                <div class="section-tag">Solutions</div>
+                <h2 class="section-title">AI Automation That Works 24/7</h2>
+                <p class="section-subtitle">Done-for-you systems that never sleep, never miss a beat, and never stop growing your business.</p>
             </div>
 
             <div class="services-grid">
                 <div class="service-card">
                     <div class="service-icon">📞</div>
                     <h3 class="service-title">AI Voice Agent</h3>
-                    <p class="service-description">Custom 24/7 AI receptionist with natural conversation flow, appointment booking, lead qualification, and bilingual capabilities.</p>
+                    <p class="service-description">Your custom 24/7 AI receptionist that sounds human, books appointments, qualifies leads, and handles customer inquiries in multiple languages.</p>
+                    <ul class="service-features">
+                        <li>Natural conversation flow</li>
+                        <li>Appointment booking & scheduling</li>
+                        <li>Lead qualification</li>
+                        <li>Bilingual capabilities</li>
+                        <li>CRM integration</li>
+                    </ul>
                 </div>
 
                 <div class="service-card">
                     <div class="service-icon">💬</div>
                     <h3 class="service-title">Missed Call Recovery</h3>
-                    <p class="service-description">Instant SMS response within 60 seconds, automated follow-up sequences, and appointment booking links that capture every lead.</p>
+                    <p class="service-description">Never lose another lead. Instant SMS responses within 60 seconds, automated follow-up sequences, and booking links that capture every opportunity.</p>
+                    <ul class="service-features">
+                        <li>60-second SMS response</li>
+                        <li>Automated follow-up sequences</li>
+                        <li>One-click booking links</li>
+                        <li>Lead tracking dashboard</li>
+                        <li>Hot lead alerts</li>
+                    </ul>
                 </div>
 
                 <div class="service-card">
                     <div class="service-icon">📅</div>
                     <h3 class="service-title">Appointment Automation</h3>
-                    <p class="service-description">Self-service booking, reminder sequences (24hr/1hr/15min), no-show reduction protocols, and automatic rescheduling.</p>
+                    <p class="service-description">Eliminate no-shows and fill your calendar. Self-service booking, multi-stage reminders, and automatic rescheduling keep your schedule full.</p>
+                    <ul class="service-features">
+                        <li>Self-service booking portal</li>
+                        <li>24hr/1hr/15min reminders</li>
+                        <li>No-show reduction protocols</li>
+                        <li>Automatic rescheduling</li>
+                        <li>Calendar sync</li>
+                    </ul>
                 </div>
 
                 <div class="service-card">
                     <div class="service-icon">🔄</div>
                     <h3 class="service-title">Lead Nurture System</h3>
-                    <p class="service-description">Multi-channel drip campaigns via SMS, email, and voice with behavioral triggers and hot lead alerts.</p>
+                    <p class="service-description">Turn cold leads into paying customers. Multi-channel drip campaigns via SMS, email, and voice that engage prospects at the perfect time.</p>
+                    <ul class="service-features">
+                        <li>Multi-channel campaigns</li>
+                        <li>Behavioral triggers</li>
+                        <li>Hot lead alerts</li>
+                        <li>A/B testing</li>
+                        <li>Conversion tracking</li>
+                    </ul>
                 </div>
 
                 <div class="service-card">
                     <div class="service-icon">✨</div>
                     <h3 class="service-title">Onboarding Automation</h3>
-                    <p class="service-description">Welcome sequences, document collection, e-signature workflows, payment automation, and progress tracking.</p>
+                    <p class="service-description">Deliver a seamless client experience from day one. Automated welcome sequences, document collection, e-signatures, and payment processing.</p>
+                    <ul class="service-features">
+                        <li>Welcome sequences</li>
+                        <li>Document collection</li>
+                        <li>E-signature workflows</li>
+                        <li>Payment automation</li>
+                        <li>Progress tracking</li>
+                    </ul>
                 </div>
 
                 <div class="service-card">
                     <div class="service-icon">⭐</div>
                     <h3 class="service-title">Review Automation</h3>
-                    <p class="service-description">Automated review requests across Google, Yelp, and Facebook with negative feedback alerts and response automation.</p>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon">⚙️</div>
-                    <h3 class="service-title">Workflow Optimization</h3>
-                    <p class="service-description">Complete business process audit, custom workflow design, team collaboration systems, and performance dashboards.</p>
+                    <p class="service-description">Build your reputation on autopilot. Automated review requests across Google, Yelp, and Facebook with intelligent negative feedback filtering.</p>
+                    <ul class="service-features">
+                        <li>Multi-platform requests</li>
+                        <li>Negative feedback alerts</li>
+                        <li>Response automation</li>
+                        <li>Review monitoring</li>
+                        <li>Reputation dashboard</li>
+                    </ul>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Process Section -->
-    <section id="process" class="fade-in-section">
+    <!-- How It Works -->
+    <section id="process" class="fade-in">
         <div class="container">
             <div class="section-header">
                 <div class="section-tag">Process</div>
-                <h2 class="section-title">How It Works</h2>
-                <p class="section-subtitle">From consultation to implementation in as little as 7 days</p>
+                <h2 class="section-title">From Chaos to Automation in 7 Days</h2>
+                <p class="section-subtitle">Our proven 3-step process gets your AI systems up and running fast.</p>
             </div>
 
-            <div class="process-steps">
+            <div class="process-timeline">
                 <div class="process-step">
-                    <div class="step-number">1</div>
-                    <h3 class="step-title">Discovery Call</h3>
-                    <p class="step-description">We analyze your current processes, identify revenue leaks, and map out exactly what you need to scale.</p>
+                    <div class="process-number">1</div>
+                    <div class="process-step-content">
+                        <h3 class="step-title">Discovery Call</h3>
+                        <p class="step-description">
+                            We analyze your current processes, identify revenue leaks, and map out exactly what automations will deliver the biggest ROI.
+                            We'll show you where you're losing money and how to fix it.
+                        </p>
+                    </div>
+                    <div style="flex: 1;"></div>
                 </div>
 
                 <div class="process-step">
-                    <div class="step-number">2</div>
-                    <h3 class="step-title">Custom Build</h3>
-                    <p class="step-description">We build and configure your AI systems, integrate with your existing tools, and customize everything to your business.</p>
+                    <div class="process-number">2</div>
+                    <div class="process-step-content">
+                        <h3 class="step-title">Custom Build</h3>
+                        <p class="step-description">
+                            Our team builds and configures your AI systems, integrates with your existing tools (CRM, calendar, phone),
+                            and customizes everything to match your brand and business processes.
+                        </p>
+                    </div>
+                    <div style="flex: 1;"></div>
                 </div>
 
                 <div class="process-step">
-                    <div class="step-number">3</div>
-                    <h3 class="step-title">Launch & Optimize</h3>
-                    <p class="step-description">We train your team, go live, and continuously optimize for maximum performance and ROI.</p>
+                    <div class="process-number">3</div>
+                    <div class="process-step-content">
+                        <h3 class="step-title">Launch & Optimize</h3>
+                        <p class="step-description">
+                            We train your team, go live with your automation systems, and continuously optimize based on performance data.
+                            You'll see results within the first week.
+                        </p>
+                    </div>
+                    <div style="flex: 1;"></div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Results Section -->
-    <section id="results" class="fade-in-section">
+    <section id="results" class="fade-in">
         <div class="container">
             <div class="section-header">
                 <div class="section-tag">Results</div>
                 <h2 class="section-title">Real Impact, Real Numbers</h2>
-                <p class="section-subtitle">What our clients achieve with systematic automation</p>
+                <p class="section-subtitle">What our clients achieve with systematic AI automation.</p>
             </div>
 
-            <div class="results-grid">
+            <div class="results-showcase">
                 <div class="result-card">
                     <div class="result-number">$150K+</div>
                     <p class="result-label">Average Annual Revenue Recovered</p>
@@ -1148,7 +1058,7 @@
 
                 <div class="result-card">
                     <div class="result-number">100%</div>
-                    <p class="result-label">Call Answer Rate 24/7</p>
+                    <p class="result-label">Call Answer Rate 24/7/365</p>
                 </div>
 
                 <div class="result-card">
@@ -1159,39 +1069,42 @@
         </div>
     </section>
 
-    <!-- Industries Section -->
-    <section id="industries" class="fade-in-section">
+    <!-- Industries -->
+    <section id="industries" class="fade-in">
         <div class="container">
             <div class="section-header">
                 <div class="section-tag">Industries</div>
-                <h2 class="section-title">Who We Help</h2>
-                <p class="section-subtitle">Specialized solutions for service-based businesses</p>
+                <h2 class="section-title">Specialized for Service Businesses</h2>
+                <p class="section-subtitle">We've built automation systems for these industries and know exactly what works.</p>
             </div>
 
             <div class="industries-grid">
-                <div class="industry-tag">Salons & Barbershops</div>
-                <div class="industry-tag">HVAC Companies</div>
-                <div class="industry-tag">Real Estate Agencies</div>
-                <div class="industry-tag">Dental Practices</div>
-                <div class="industry-tag">Medical Offices</div>
-                <div class="industry-tag">Chiropractic Clinics</div>
-                <div class="industry-tag">Legal Services</div>
-                <div class="industry-tag">Home Services</div>
-                <div class="industry-tag">Plumbing & Electrical</div>
-                <div class="industry-tag">Roofing Companies</div>
+                <div class="industry-card">💇 Salons & Barbershops</div>
+                <div class="industry-card">🔧 HVAC Companies</div>
+                <div class="industry-card">🏠 Real Estate Agencies</div>
+                <div class="industry-card">🦷 Dental Practices</div>
+                <div class="industry-card">⚕️ Medical Offices</div>
+                <div class="industry-card">💆 Chiropractic Clinics</div>
+                <div class="industry-card">⚖️ Legal Services</div>
+                <div class="industry-card">🏡 Home Services</div>
+                <div class="industry-card">🔌 Plumbing & Electrical</div>
+                <div class="industry-card">🏗️ Roofing Companies</div>
             </div>
         </div>
     </section>
 
     <!-- CTA Section -->
-    <section id="contact" class="fade-in-section">
+    <section class="fade-in">
         <div class="container">
             <div class="cta-section">
                 <div class="cta-section-content">
-                    <h2>Ready to Automate & Scale?</h2>
-                    <p>Book your demo and discover how much time and revenue you can reclaim.</p>
-                    <a href="https://cal.com/ai-systems-automations" target="_blank" class="cta-white">📅 Book Your Demo Now</a>
-                    <p style="margin-top: 1.5rem; font-size: 1rem;">Or email: <a href="mailto:getstarted@systematicflowai.com" style="color: white; text-decoration: underline;">getstarted@systematicflowai.com</a></p>
+                    <h2>Ready to Stop Losing Money?</h2>
+                    <p>Book a free demo and discover exactly how much time and revenue you can reclaim with AI automation.</p>
+                    <a href="https://cal.com/ai-systems-automations" target="_blank" class="btn-white">📅 Book Your Free Demo Now</a>
+                    <p style="margin-top: 2rem; font-size: 1.1rem;">
+                        Or call us: <strong>(302) 663-1204</strong> |
+                        Email: <a href="mailto:getstarted@systematicflowai.com" style="color: white; text-decoration: underline;">getstarted@systematicflowai.com</a>
+                    </p>
                 </div>
             </div>
         </div>
@@ -1201,30 +1114,52 @@
     <footer>
         <div class="container">
             <div class="footer-content">
-                <div class="footer-logo">SYSTEMATIC FLOW AI</div>
-                <div class="footer-links">
-                    <a href="#services">Services</a>
+                <div class="footer-section">
+                    <h3>SYSTEMATIC FLOW AI</h3>
+                    <p>Full-service AI automation solutions that simplify systems, automate tasks, and increase revenue.</p>
+                    <p style="margin-top: 1.5rem;">Washington DC Metro Area</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <a href="#services">AI Voice Agent</a>
+                    <a href="#services">Missed Call Recovery</a>
+                    <a href="#services">Appointment Automation</a>
+                    <a href="#services">Lead Nurture System</a>
+                    <a href="#services">Review Automation</a>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Company</h3>
                     <a href="#process">How It Works</a>
                     <a href="#results">Results</a>
-                    <a href="#contact">Contact</a>
+                    <a href="#industries">Industries</a>
+                    <a href="https://cal.com/ai-systems-automations" target="_blank">Book Demo</a>
                 </div>
-                <div class="footer-contact">
-                    <p>Washington DC Metro | (302) 663-1204 | getstarted@systematicflowai.com</p>
-                    <p style="margin-top: 0.5rem; font-size: 0.85rem;">© 2025 Systematic Flow AI. All rights reserved.</p>
+
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p>📞 (302) 663-1204</p>
+                    <p>✉️ getstarted@systematicflowai.com</p>
+                    <a href="https://cal.com/ai-systems-automations" target="_blank">📅 Book Consultation</a>
                 </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2025 Systematic Flow AI. All rights reserved.</p>
             </div>
         </div>
     </footer>
 
     <script>
-        // Matrix Rain Effect - Cleaner, more subtle
+        // Matrix Rain Effect
         const canvas = document.getElementById('matrix-canvas');
         const ctx = canvas.getContext('2d');
 
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
 
-        const characters = '01';
+        const characters = '01AΑIΛ';
         const fontSize = 14;
         const columns = canvas.width / fontSize;
 
@@ -1269,26 +1204,6 @@
             canvas.height = window.innerHeight;
         });
 
-        // Smooth Title Animation
-        const textLines = document.querySelectorAll('.animated-text-line');
-        let currentIndex = 0;
-
-        function animateTitle() {
-            textLines.forEach((line, index) => {
-                if (index === currentIndex) {
-                    line.classList.remove('hidden');
-                    line.classList.add('active');
-                } else {
-                    line.classList.remove('active');
-                    line.classList.add('hidden');
-                }
-            });
-
-            currentIndex = (currentIndex + 1) % textLines.length;
-        }
-
-        setInterval(animateTitle, 4000);
-
         // Smooth scroll
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
@@ -1300,41 +1215,28 @@
             });
         });
 
-        // Intersection Observer for fade-in sections
+        // Intersection Observer for fade-in animations
         const observerOptions = {
-            threshold: 0.15,
-            rootMargin: '0px 0px -100px 0px'
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
         };
 
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    entry.target.classList.add('is-visible');
+                    entry.target.classList.add('visible');
                 }
             });
         }, observerOptions);
 
-        document.querySelectorAll('.fade-in-section').forEach(section => {
+        document.querySelectorAll('.fade-in').forEach(section => {
             observer.observe(section);
         });
 
-        // Individual card animations
-        const cardObserver = new IntersectionObserver((entries) => {
-            entries.forEach((entry, index) => {
-                if (entry.isIntersecting) {
-                    setTimeout(() => {
-                        entry.target.style.opacity = '1';
-                        entry.target.style.transform = 'translateY(0)';
-                    }, index * 100);
-                }
-            });
-        }, { threshold: 0.1 });
-
-        document.querySelectorAll('.service-card, .process-step, .result-card, .industry-tag').forEach(el => {
-            el.style.opacity = '0';
-            el.style.transform = 'translateY(30px)';
-            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-            cardObserver.observe(el);
+        // Individual card stagger animations
+        const cards = document.querySelectorAll('.service-card, .problem-card, .result-card, .industry-card');
+        cards.forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.1}s`;
         });
     </script>
 </body>
